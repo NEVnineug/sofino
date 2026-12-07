@@ -22,6 +22,12 @@ index.html, katalog/, <категорія>/, <товар>/g-ID/, ...   зген�
 Згенеровані сторінки лежать у корені репозиторію з відносними посиланнями — сайт можна розмістити
 на будь-якому статичному хостингу (GitHub Pages, Netlify, Cloudflare Pages, nginx) у корені або в підкаталозі.
 
+## Публікація
+
+Сайт автоматично публікується на GitHub Pages workflow-ом `.github/workflows/pages.yml` після кожного push
+у робочу гілку (у налаштуваннях Pages як джерело має бути вибрано **GitHub Actions**). Запустити вручну:
+вкладка **Actions → Deploy to GitHub Pages → Run workflow**.
+
 ## Збірка
 
 ```bash
