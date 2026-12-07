@@ -24,9 +24,10 @@ index.html, katalog/, <категорія>/, <товар>/g-ID/, ...   зген�
 
 ## Публікація
 
-Сайт автоматично публікується на GitHub Pages workflow-ом `.github/workflows/pages.yml` після кожного push
-у робочу гілку (у налаштуваннях Pages як джерело має бути вибрано **GitHub Actions**). Запустити вручну:
-вкладка **Actions → Deploy to GitHub Pages → Run workflow**.
+Сайт опубліковано на GitHub Pages: https://nevnineug.github.io/sofino/ (Settings → Pages → Deploy from a branch →
+`main` / root). Після кожного push у `main` GitHub оновлює сайт автоматично за 1–2 хвилини.
+
+Якщо сайт переїде на власний домен (корінь домену), змініть `BASE_PATH` у `src/build.py` на `'/'` і перезберіть.
 
 ## Збірка
 

@@ -15,7 +15,7 @@
 <meta property="og:description" content="{{ desc }}">
 <meta property="og:url" content="{{ canonical }}">
 <meta property="og:image" content="{% block ogimage %}{{ SITE_URL }}/assets/img/ui/hero.webp{% endblock %}">
-{% if abs_root %}<!--base--><script>(function(){var s=location.pathname.split('/')[1],b=/\.github\.io$/.test(location.hostname)&&s?'/'+s+'/':'/';document.write('<base href="'+b+'">')})()</script><noscript><base href="/"></noscript><!--/base-->{% endif %}
+{% if abs_root %}<base href="{{ BASE_PATH }}">{% endif %}
 <link rel="icon" href="{{ R }}favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ R }}assets/img/ui/favicon-32.png">
 <link rel="apple-touch-icon" href="{{ R }}assets/img/ui/apple-touch-icon.png">

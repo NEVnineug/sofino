@@ -14,6 +14,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
 DATA = os.path.join(SRC, 'data')
 SITE_URL = 'https://sofino.ua'
+# Path the site is served from. 404.html is shown for any missing URL, so it needs an
+# absolute <base>: '/sofino/' for https://nevnineug.github.io/sofino/, '/' on your own domain.
+BASE_PATH = '/sofino/'
 
 # ---------------------------------------------------------------------------
 # Business facts (all taken from the current sofino.ua)
@@ -262,7 +265,7 @@ def main():
     env.filters['fmt'] = fmt
     env.globals['OFERTA'] = load('oferta.json')
     env.globals['PATHS'] = {p['path'] for p in products.values()}
-    env.globals.update(CO=CO, GROUPS=GROUPS, NAV=NAV, NAMES=NAMES, plural=plural, SITE_URL=SITE_URL,
+    env.globals.update(CO=CO, GROUPS=GROUPS, NAV=NAV, NAMES=NAMES, plural=plural, SITE_URL=SITE_URL, BASE_PATH=BASE_PATH,
                        YEAR=datetime.date.today().year, json=json)
 
     out_files = []
