@@ -1,0 +1,294 @@
+{% from '_macros.html' import i, sun, phone_field, name_field, channel_seg, done, policy %}
+<!DOCTYPE html>
+<html lang="uk" data-root="{{ R }}" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ title }}</title>
+<meta name="description" content="{{ desc }}">
+{% if noindex %}<meta name="robots" content="noindex, follow">{% else %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="{% block ogtype %}website{% endblock %}">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:site_name" content="Софіно">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{% block ogimage %}{{ SITE_URL }}/assets/img/ui/hero.webp{% endblock %}">
+{% if abs_root %}<base href="/">{% endif %}
+<link rel="icon" href="{{ R }}favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ R }}assets/img/ui/favicon-32.png">
+<link rel="apple-touch-icon" href="{{ R }}assets/img/ui/apple-touch-icon.png">
+<link rel="preload" href="{{ R }}assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ R }}assets/fonts/roboto-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+{% block preload %}{% endblock %}
+<link rel="stylesheet" href="{{ R }}assets/css/site.css?v=1">
+<script>document.documentElement.classList.remove('no-js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FurnitureStore","name":"Софіно","legalName":"{{ CO.legal_full }}","url":"{{ SITE_URL }}/","logo":"{{ SITE_URL }}/assets/img/ui/logo.png","telephone":"+380800330419","email":"{{ CO.email }}","address":{"@type":"PostalAddress","streetAddress":"вул. Магнітогорська, 1","addressLocality":"Київ","addressCountry":"UA"},"sameAs":["{{ CO.facebook }}","{{ CO.instagram }}","{{ CO.youtube }}"]}</script>
+{% block head %}{% endblock %}
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+<a class="skip" href="#main">Перейти до змісту</a>
+{% include '_sprite.html' %}
+
+<div class="topbar">
+  <div class="wrap">
+    <p class="topbar__left">{{ i('shield') }}{{ CO.legal }} — працюємо офіційно, платник ПДВ</p>
+    <nav class="topbar__nav" aria-label="Інформація для покупців">
+      <a href="{{ R }}dostavka/">Доставка</a>
+      <a href="{{ R }}oplata/">Оплата і розстрочка</a>
+      <a href="{{ R }}garantiya/">Гарантія та повернення</a>
+      <a href="{{ R }}vidguky/">Відгуки</a>
+      <a href="{{ R }}kontakty/">Контакти</a>
+    </nav>
+    <p class="topbar__right"><span class="dot" aria-hidden="true"></span>Продавці та чат: {{ CO.hours_sales }}</p>
+  </div>
+</div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__main">
+    <button class="icon-btn hdr__burger" type="button" data-open="nav" aria-label="Меню">{{ i('menu') }}</button>
+    <a class="logo" href="{{ R or './' }}" aria-label="Софіно — на головну"><img src="{{ R }}assets/img/ui/logo.png" alt="Sofino" width="139" height="50"></a>
+    <div class="hdr__cat">
+      <button class="btn btn-cat" type="button" aria-expanded="false" aria-controls="mega" data-mega>{{ i('grid', 'g') }}{{ i('x', 'x') }}Каталог</button>
+    </div>
+    <div class="hdr__search">
+      <form class="search" action="{{ R }}poshuk/" role="search" data-search>
+        {{ i('search') }}
+        <label class="sr" for="q-top">Пошук товарів</label>
+        <input id="q-top" name="q" type="search" placeholder="Ліжко 160×200, диван, матрац…" autocomplete="off" aria-autocomplete="list" aria-controls="suggest-top">
+        <button type="submit">Знайти</button>
+      </form>
+      <div class="suggest" id="suggest-top" hidden></div>
+    </div>
+    <div class="hdr__phone" data-pop>
+      <button class="phone-btn" type="button" aria-expanded="false" aria-haspopup="true">
+        <span class="phone-btn__ic">{{ i('phone') }}</span>
+        <span><b>{{ CO.phone_free.t }}</b><span>Безкоштовно · {{ CO.hours_call }}</span></span>
+        {{ i('down', 'chev') }}
+      </button>
+      <div class="pop" role="dialog" aria-label="Контакти">
+        <p class="pop__h">Безкоштовна лінія</p>
+        <div class="pop__list"><a href="{{ CO.phone_free.h }}"><b>{{ CO.phone_free.t }}</b><small>{{ CO.hours_call }}</small></a></div>
+        <p class="pop__h" style="margin-top:12px">Мобільні — {{ CO.hours_sales }}</p>
+        <div class="pop__list">{% for p in CO.phones %}<a href="{{ p.h }}">{{ p.t }}<small>{{ p.op }}</small></a>{% endfor %}</div>
+        <div class="pop__msg">
+          <a class="msg-btn msg-btn--vb" href="{{ CO.viber }}">{{ i('viber') }}Viber</a>
+          <a class="msg-btn msg-btn--tg" href="{{ CO.telegram }}" target="_blank" rel="noopener">{{ i('telegram') }}Telegram</a>
+        </div>
+        <button class="btn btn--ink btn--block btn--sm" type="button" data-modal="m-callback">Передзвоніть мені</button>
+        <p class="pop__note">Для підвищення якості обслуговування дзвінки та повідомлення можуть записуватися.</p>
+      </div>
+    </div>
+    <button class="icon-btn hdr__msearch" type="button" data-msearch aria-label="Пошук">{{ i('search') }}</button>
+    <a class="icon-btn hdr__mphone" href="{{ CO.phone_free.h }}" aria-label="Зателефонувати {{ CO.phone_free.t }}">{{ i('phone') }}</a>
+    <button class="icon-btn hdr__cart" type="button" data-open="cart" aria-label="Кошик">{{ i('cart') }}<span class="cart-count" data-cart-count>0</span></button>
+  </div>
+  <nav class="catnav" aria-label="Популярні категорії">
+    <div class="wrap"><ul>
+      {% for s in NAV %}<li><a href="{{ R }}{{ s }}/"{% if PATH == s + '/' %} aria-current="page"{% endif %}>{{ NAMES[s] }}</a></li>{% endfor %}
+      <li><a class="is-sale" href="{{ R }}akcii/"{% if PATH == 'akcii/' %} aria-current="page"{% endif %}>Акції</a></li>
+      <li class="catnav__sep" aria-hidden="true"></li>
+      <li><a class="catnav__aux" href="{{ R }}katalog/">Усі категорії</a></li>
+    </ul></div>
+  </nav>
+  <div class="mega" id="mega" role="region" aria-label="Каталог товарів">
+    <div class="wrap mega__in">
+      {% for g in GROUPS %}
+      <div class="mega__col">
+        <h3>{{ g.name }}</h3>
+        <ul>{% for s in g.cats %}<li><a href="{{ R }}{{ s }}/">{{ cats[s].name }}{% if cats[s].low %}<span>від {{ cats[s].low|fmt }} ₴</span>{% endif %}</a></li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+      <div class="mega__promo">
+        {{ sun() }}
+        <h3>Не знаєте, що обрати?</h3>
+        <p>Розкажіть, що шукаєте, — менеджер підбере кілька відповідних моделей під ваш розмір і бюджет.</p>
+        <button class="btn btn--ink" type="button" data-modal="m-consult">Підібрати меблі</button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="mega-scrim" data-mega-scrim></div>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <img src="{{ R }}assets/img/ui/logo-light.png" alt="Sofino" width="139" height="50" loading="lazy">
+        <p>Інтернет-магазин меблів. Понад 10 років продаємо меблі від українських виробників з доставкою по всій Україні.</p>
+        <div class="ftr__msg">
+          <a href="{{ CO.telegram }}" target="_blank" rel="noopener" aria-label="Telegram">{{ i('telegram') }}</a>
+          <a href="{{ CO.viber }}" aria-label="Viber">{{ i('viber') }}</a>
+          <a href="{{ CO.facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></a>
+          <a href="{{ CO.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a>
+          <a href="{{ CO.youtube }}" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.7 19 12 19 12 19s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h3>Каталог</h3>
+        <ul>{% for s in ['krovati','divani','matrasy','kukhni','shkafy-kupe','spalni','komody','akcii'] %}<li><a href="{{ R }}{{ s }}/">{{ NAMES[s] }}</a></li>{% endfor %}<li><a href="{{ R }}katalog/">Усі категорії →</a></li></ul>
+      </div>
+      <div>
+        <h3>Покупцям</h3>
+        <ul>
+          <li><a href="{{ R }}dostavka/">Доставка</a></li>
+          <li><a href="{{ R }}oplata/">Оплата і розстрочка</a></li>
+          <li><a href="{{ R }}garantiya/">Гарантія та повернення</a></li>
+          <li><a href="{{ R }}vidguky/">Відгуки</a></li>
+          <li><a href="{{ R }}pidtrymka/">Служба підтримки</a></li>
+          <li><a href="{{ R }}blog/">Поради з вибору</a></li>
+          <li><a href="{{ R }}oferta/">Договір-оферта</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Контакти</h3>
+        <a class="ftr__tel" href="{{ CO.phone_free.h }}">{{ CO.phone_free.t }}</a>
+        <p style="margin-bottom:14px">Безкоштовно, {{ CO.hours_call }}</p>
+        <ul>
+          {% for p in CO.phones %}<li><a href="{{ p.h }}">{{ p.t }}</a></li>{% endfor %}
+          <li><a href="mailto:{{ CO.email }}">{{ CO.email }}</a></li>
+          <li>Склад: {{ CO.warehouse }}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr__bot">
+      <p>© {{ YEAR }} {{ CO.legal_full }}. Доставка по всій Україні, окрім територій, де ведуться бойові дії, та тимчасово окупованих.</p>
+      <p><a href="{{ R }}oferta/">Договір публічної оферти</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- mobile action bar -->
+<nav class="mbar" aria-label="Швидкі дії">
+  <button type="button" data-open="nav">{{ i('grid') }}Каталог</button>
+  <a href="{{ CO.viber }}">{{ i('viber') }}Viber</a>
+  <a class="is-call" href="{{ CO.phone_free.h }}"><span class="ic">{{ i('phone') }}</span>Дзвінок</a>
+  <a href="{{ CO.telegram }}" target="_blank" rel="noopener">{{ i('telegram') }}Telegram</a>
+  <button type="button" data-open="cart">{{ i('cart') }}Кошик<span class="cart-count" data-cart-count>0</span></button>
+</nav>
+
+<!-- mobile navigation -->
+<div class="drawer drawer--left" id="nav" aria-hidden="true">
+  <div class="drawer__scrim" data-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Меню">
+    <div class="drawer__hd"><img src="{{ R }}assets/img/ui/logo.png" alt="Sofino" width="111" height="40"><button class="icon-btn" type="button" data-close aria-label="Закрити">{{ i('x') }}</button></div>
+    <div class="drawer__bd">
+      <form class="search" action="{{ R }}poshuk/" role="search" style="margin-bottom:18px">{{ i('search') }}<label class="sr" for="q-nav">Пошук</label><input id="q-nav" name="q" type="search" placeholder="Пошук товарів"></form>
+      <a class="chip is-sale" href="{{ R }}akcii/" style="margin-bottom:14px;color:var(--sale)">{{ i('percent') }}Акції та пропозиції</a>
+      <div class="acc">
+        {% for g in GROUPS %}
+        <details>
+          <summary>{{ g.name }}<i></i></summary>
+          <div class="acc__a"><ul style="list-style:none;padding:0">{% for s in g.cats %}<li><a href="{{ R }}{{ s }}/" style="text-decoration:none;color:var(--ink);display:flex;justify-content:space-between;padding:6px 0">{{ cats[s].name }}{% if cats[s].low %}<span class="muted" style="font-size:13px">від {{ cats[s].low|fmt }} ₴</span>{% endif %}</a></li>{% endfor %}</ul></div>
+        </details>
+        {% endfor %}
+      </div>
+      <ul style="display:grid;gap:4px;margin-top:20px">
+        <li><a class="side-l" href="{{ R }}dostavka/">Доставка</a></li>
+        <li><a class="side-l" href="{{ R }}oplata/">Оплата і розстрочка</a></li>
+        <li><a class="side-l" href="{{ R }}garantiya/">Гарантія та повернення</a></li>
+        <li><a class="side-l" href="{{ R }}vidguky/">Відгуки</a></li>
+        <li><a class="side-l" href="{{ R }}kontakty/">Контакти</a></li>
+      </ul>
+    </div>
+    <div class="drawer__ft">
+      <a class="btn btn--block" href="{{ CO.phone_free.h }}">{{ i('phone') }}{{ CO.phone_free.t }}</a>
+      <button class="btn btn--ghost btn--block" type="button" data-modal="m-callback">Передзвоніть мені</button>
+    </div>
+  </div>
+</div>
+
+<!-- cart drawer -->
+<div class="drawer" id="cart" aria-hidden="true">
+  <div class="drawer__scrim" data-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cart-t">
+    <div class="drawer__hd"><h2 id="cart-t">Кошик</h2><button class="icon-btn" type="button" data-close aria-label="Закрити">{{ i('x') }}</button></div>
+    <div class="drawer__bd" data-mini-cart></div>
+    <div class="drawer__ft" data-mini-cart-ft hidden>
+      <div class="mc-total"><span>Разом</span><span class="price" data-cart-total></span></div>
+      <a class="btn btn--block btn--lg" href="{{ R }}koshyk/">Оформити замовлення</a>
+      <button class="btn btn--ghost btn--block" type="button" data-close>Продовжити покупки</button>
+    </div>
+  </div>
+</div>
+
+<!-- callback modal -->
+<div class="modal" id="m-callback" aria-hidden="true">
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="m-callback-t">
+    <button class="icon-btn modal__x" type="button" data-close aria-label="Закрити">{{ i('x') }}</button>
+    <div class="modal__h"><h2 id="m-callback-t">Передзвонимо та проконсультуємо</h2><p>Залиште номер — менеджер зв’яжеться з вами у зручний спосіб і відповість на всі питання.</p></div>
+    <form class="form" data-lead="callback" novalidate>
+      {{ name_field('cb-name') }}
+      {{ phone_field('cb-phone') }}
+      <div class="field"><span class="lbl">Як з вами зв’язатися?</span>{{ channel_seg('channel') }}</div>
+      <button class="btn btn--block btn--lg" type="submit">Чекаю дзвінка</button>
+      {{ policy(R) }}
+    </form>
+    {{ done('Дякуємо! Ми скоро зв’яжемося', 'Менеджер передзвонить вам у робочий час: продавці працюють ' ~ CO.hours_sales ~ '.') }}
+  </div>
+</div>
+
+<!-- quick order modal -->
+<div class="modal" id="m-quick" aria-hidden="true">
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="m-quick-t">
+    <button class="icon-btn modal__x" type="button" data-close aria-label="Закрити">{{ i('x') }}</button>
+    <div class="modal__h"><h2 id="m-quick-t">Купити в 1 клік</h2><p>Залиште телефон — менеджер передзвонить, уточнить деталі та оформить замовлення за вас.</p></div>
+    <div class="modal__prod" data-quick-prod></div>
+    <form class="form" data-lead="quick" novalidate>
+      <input type="hidden" name="product">
+      {{ phone_field('q-phone') }}
+      {{ name_field('q-name') }}
+      <button class="btn btn--block btn--lg" type="submit">Замовити</button>
+      {{ policy(R) }}
+    </form>
+    {{ done('Замовлення прийнято!', 'Менеджер передзвонить, щоб підтвердити замовлення, наявність і умови доставки.') }}
+  </div>
+</div>
+
+<!-- credit modal -->
+<div class="modal" id="m-credit" aria-hidden="true">
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="m-credit-t">
+    <button class="icon-btn modal__x" type="button" data-close aria-label="Закрити">{{ i('x') }}</button>
+    <div class="modal__h"><h2 id="m-credit-t">Купити частинами або в кредит</h2><p>Оберіть зручний варіант — менеджер допоможе оформити й розповість про умови.</p></div>
+    <div class="modal__prod" data-quick-prod></div>
+    <form class="form" data-lead="credit" novalidate>
+      <input type="hidden" name="product">
+      <div class="radio-cards">
+        <label class="rc"><input type="radio" name="plan" value="ПриватБанк — Оплата частинами" checked><span><span><b>ПриватБанк · Оплата частинами</b><em>3 платежі без переплат. Потрібна лише картка ПриватБанку.</em></span><i data-plan-pay="3"></i></span></label>
+        <label class="rc"><input type="radio" name="plan" value="ПриватБанк — Миттєва розстрочка"><span><span><b>ПриватБанк · Миттєва розстрочка</b><em>До 24 місяців, плата за сервіс 2,9% на місяць.</em></span><i></i></span></label>
+        <label class="rc"><input type="radio" name="plan" value="ОТП Банк"><span><span><b>ОТП Банк</b><em>3, 6 або 10 місяців. Ліміт до 100 000 грн.</em></span><i></i></span></label>
+        <label class="rc"><input type="radio" name="plan" value="Нова Пошта — Посилка в кредит"><span><span><b>Посилка в кредит від Нової Пошти</b><em>До 12 платежів, ліміт від 1 000 до 100 000 грн.</em></span><i></i></span></label>
+        <label class="rc"><input type="radio" name="plan" value="Плати Пізніше"><span><span><b>Плати Пізніше</b><em>3, 6 або 10 платежів.</em></span><i></i></span></label>
+      </div>
+      {{ phone_field('cr-phone') }}
+      <button class="btn btn--block btn--lg" type="submit">Надіслати заявку</button>
+      <p class="form__note">Ліміт і остаточні умови встановлює банк. <a href="{{ R }}oplata/#rozstrochka">Детальніше про розстрочку</a></p>
+    </form>
+    {{ done('Заявку на розстрочку отримано', 'Менеджер зв’яжеться з вами, щоб оформити покупку частинами.') }}
+  </div>
+</div>
+
+<!-- consult (quiz) modal -->
+<div class="modal modal--wide" id="m-consult" aria-hidden="true">
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="m-consult-t">
+    <button class="icon-btn modal__x" type="button" data-close aria-label="Закрити">{{ i('x') }}</button>
+    <div class="modal__h"><h2 id="m-consult-t">Підберемо меблі під ваш запит</h2><p>Три короткі питання — і менеджер надішле кілька відповідних моделей.</p></div>
+    {% with qid='mq' %}{% include '_quiz.html' %}{% endwith %}
+  </div>
+</div>
+
+<div class="toast" role="status" aria-live="polite" id="toast"><span data-toast-t></span><a href="{{ R }}koshyk/">Оформити</a></div>
+
+{% block after %}{% endblock %}
+<script src="{{ R }}assets/js/site.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import i, sun %}
+{% block main %}
+<div class="wrap e404">
+  <p class="num">4{{ sun() }}4</p>
+  <h1 class="h2">Такої сторінки немає</h1>
+  <p class="lead">Можливо, її перемістили під час оновлення сайту. Спробуйте пошук або перейдіть до каталогу.</p>
+  <form class="search" action="poshuk/" role="search" style="width:min(520px,100%)">{{ i('search') }}<label class="sr" for="q-404">Пошук</label><input id="q-404" name="q" type="search" placeholder="Ліжко, диван, матрац…"><button type="submit">Знайти</button></form>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn" href="katalog/">Каталог</a><a class="btn btn--ghost" href="./">На головну</a></div>
+</div>
+{% endblock %}

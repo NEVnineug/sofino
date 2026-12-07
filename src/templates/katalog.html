@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import i, sun, crumbs %}
+{% block main %}
+<div class="wrap">
+  {{ crumbs([('Каталог', none)], R) }}
+  <header class="phead"><h1>Каталог меблів</h1><p class="lead">Меблі від провідних українських виробників для кожної кімнати — з офіційною гарантією, доставкою по Україні та оплатою частинами.</p>
+    <nav class="subcats" aria-label="Розділи каталогу">{% for g in GROUPS %}<a class="chip" href="#{{ g.id }}">{{ g.name }}</a>{% endfor %}<a class="chip" href="{{ R }}akcii/" style="color:var(--sale)">Акції</a></nav>
+  </header>
+  <div class="cat-hub">
+    {% for g in GROUPS %}
+    <section class="cat-hub__g" id="{{ g.id }}" aria-labelledby="g-{{ g.id }}">
+      <div><h2 id="g-{{ g.id }}">{{ g.name }}</h2><p>{{ g.sub }}</p></div>
+      <div class="cat-hub__list">
+        {% for s in g.cats %}{% set c = cats[s] %}
+        <a class="ctile" href="{{ R }}{{ s }}/">
+          <span class="ctile__img">{% if c.img %}<img src="{{ R }}{{ c.img }}" alt="" width="500" height="425" loading="lazy">{% endif %}</span>
+          <span class="ctile__t"><b>{{ c.name }}</b><span>{% if c.count %}{{ c.count }} {{ plural(c.count,'модель','моделі','моделей') }} · {% endif %}{% if c.low %}від {{ c.low|fmt }} ₴{% endif %}</span></span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+    <div class="inline-lead">{{ sun() }}<div><b>Не знайшли потрібну категорію?</b><span>Ми співпрацюємо з понад 170 брендами — розкажіть, що шукаєте, і менеджер підбере варіанти.</span></div><button class="btn btn--sun" type="button" data-modal="m-consult">Підібрати меблі</button></div>
+  </div>
+</div>
+{% endblock %}

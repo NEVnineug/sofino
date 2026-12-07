@@ -1,0 +1,216 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import i, sun, card, stars, crumbs %}
+{% block ogtype %}product{% endblock %}
+{% block ogimage %}{{ SITE_URL }}/assets/img/p/{{ p.id }}-0-l.webp{% endblock %}
+{% block preload %}<link rel="preload" as="image" href="{{ R }}assets/img/p/{{ p.id }}-0-l.webp" fetchpriority="high">{% endblock %}
+{% block bodyclass %}has-sbar{% endblock %}
+{% block head %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":{{ json.dumps(p.name)|safe }},"sku":"{{ p.code }}","image":[{% for n in range(p.nimg) %}"{{ SITE_URL }}/assets/img/p/{{ p.id }}-{{ n }}-l.webp"{% if not loop.last %},{% endif %}{% endfor %}]{% if p.brand %},"brand":{"@type":"Brand","name":{{ json.dumps(p.brand)|safe }}}{% endif %},"offers":{"@type":"Offer","url":"{{ canonical }}","priceCurrency":"UAH","price":{{ p.price or 0 }},"availability":"https://schema.org/{{ 'InStock' if p.avail else 'PreOrder' }}","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"Софіно"}}{% if p.rating and p.reviews %},"aggregateRating":{"@type":"AggregateRating","ratingValue":{{ p.rating }},"reviewCount":{{ p.reviews }}}{% endif %}}</script>
+{% endblock %}
+{% block main %}
+{% set g = GROUPS|selectattr('id','equalto',c.group)|first if c.group else none %}
+<div class="wrap">
+  {{ crumbs([('Каталог','katalog/')] + ([(g.name, 'katalog/#' ~ g.id)] if g else []) + [(c.name, c.slug ~ '/'), (p.name, none)], R) }}
+
+  <div class="pdp" data-product data-id="{{ p.id }}" data-name="{{ p.name }}" data-price="{{ p.price or 0 }}" data-url="{{ p.path }}" data-img="assets/img/p/{{ p.id }}-0-t.webp">
+    <!-- gallery -->
+    <div class="gal" data-gal>
+      {% set ar = [[p.ratio or 1, 0.75]|max, 1]|min %}
+      <div class="gal__main" style="aspect-ratio:1/{{ '%.3f'|format(ar) }}">
+        <div class="gal__badges">
+          {% set ns = namespace(sale=false) %}
+          {% for b in p.badges[:3] %}{% if b.k == 'sale' %}{% set ns.sale = true %}{% endif %}<span class="badge badge--{{ b.k or 'x' }}">{{ b.t }}</span>{% endfor %}
+          {% if p.disc and not ns.sale %}<span class="badge badge--sale">−{{ p.disc }}%</span>{% endif %}
+        </div>
+        <div class="gal__slides" data-slides>
+          {% for n in range(p.nimg) %}{% set sz = p.imgsz[n|string] %}
+          <img src="{{ R }}assets/img/p/{{ p.id }}-{{ n }}-l.webp" width="{{ sz[0] }}" height="{{ sz[1] }}" alt="{{ p.name }} — фото {{ n + 1 }}" {% if n == 0 %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" data-zoom="{{ n }}">
+          {% endfor %}
+        </div>
+        {% if p.nimg > 1 %}
+        <div class="gal__arrows"><button type="button" data-gal-dir="-1" aria-label="Попереднє фото">{{ i('left') }}</button><button type="button" data-gal-dir="1" aria-label="Наступне фото">{{ i('right') }}</button></div>
+        <div class="gal__dots" aria-hidden="true">{% for n in range(p.nimg) %}<i{% if n == 0 %} class="on"{% endif %}></i>{% endfor %}</div>
+        {% endif %}
+      </div>
+      {% if p.nimg > 1 %}
+      <div class="gal__thumbs">
+        {% for n in range(p.nimg) %}<button type="button" data-thumb="{{ n }}" aria-label="Фото {{ n + 1 }}"{% if n == 0 %} aria-current="true"{% endif %}><img src="{{ R }}assets/img/p/{{ p.id }}-{{ n }}-t.webp" alt="" width="80" height="80" loading="lazy"></button>{% endfor %}
+      </div>
+      {% endif %}
+      <p class="gal__note">Колір товару на моніторі може відрізнятися від реального.</p>
+    </div>
+
+    <!-- buy box -->
+    <div class="buy">
+      <div style="display:grid;gap:12px">
+        <h1>{{ p.name }}</h1>
+        <div class="buy__meta">
+          {% if p.avail %}<span class="badge badge--stock">В наявності</span>{% else %}<span class="badge badge--out">Під замовлення</span>{% endif %}
+          {% if p.rating and p.reviews %}<a href="#reviews">{{ stars(p.rating) }}{{ p.reviews }} {{ plural(p.reviews,'відгук','відгуки','відгуків') }}</a>{% endif %}
+          <span>Код: {{ p.code }}</span>
+        </div>
+      </div>
+
+      <div class="buy__box">
+        <div class="buy__price">
+          <span class="price{% if p.old %} is-sale{% endif %}">{{ p.price|fmt }}<small>₴</small></span>
+          {% if p.old %}<s>{{ p.old|fmt }} ₴</s><span class="buy__save">Економія {{ (p.old - p.price)|fmt }} ₴</span>{% endif %}
+        </div>
+        {% if p.loan %}
+        <div class="buy__loan"><span>Або від <b>{{ p.loan|fmt }} ₴/міс</b> у розстрочку</span><button type="button" data-credit>Оформити</button></div>
+        {% else %}
+        <div class="buy__loan"><span>Оплата частинами: <b>3 платежі по {{ ((p.price or 0) / 3)|round(0,'ceil')|int|fmt }} ₴</b></span><button type="button" data-credit>Оформити</button></div>
+        {% endif %}
+
+        {% if p.sizes|length > 1 %}
+        <div class="buy__opts">
+          <span class="lbl">Розмір спального місця</span>
+          <div class="seg" role="radiogroup" aria-label="Розмір">
+            {% for s in p.sizes %}<label><input type="radio" name="size" value="{{ s }}"{% if s == p.size or (not p.size and loop.first) %} checked{% endif %} data-size-opt><span>{{ s }}</span></label>{% endfor %}
+          </div>
+          <small>Ціна вказана для розміру {{ p.size or p.sizes[0] }}. Вартість інших розмірів менеджер підтвердить під час оформлення.</small>
+        </div>
+        {% endif %}
+
+        <div class="buy__cta">
+          <button class="btn btn--lg" type="button" data-add-pdp>{{ i('cart-plus') }}Додати в кошик</button>
+          <button class="btn btn--ink" type="button" data-quick-pdp>Купити в 1 клік</button>
+          <button class="btn btn--ghost" type="button" data-credit>{{ i('percent') }}Частинами</button>
+        </div>
+
+        <ul class="buy__trust">
+          <li>{{ i('shield') }}<span><b>Офіційна гарантія{% if p.warranty %} — {{ p.warranty }}{% endif %}</b> від виробника</span></li>
+          <li>{{ i('truck') }}<span><b>Доставка по Україні:</b> 1–2 робочі дні в обласні центри{% if p.np %}, Новою Поштою на відділення — від {{ p.np[0]|fmt }} ₴{% endif %}</span></li>
+          <li>{{ i('wallet') }}<span><b>Оплата при отриманні</b>, карткою, за рахунком або частинами</span></li>
+          <li>{{ i('return') }}<span><b>14 днів</b> на обмін і повернення товару належної якості</span></li>
+        </ul>
+      </div>
+
+      {% set keys = [] %}
+      {% for gsp in p.specs %}{% for k, v in gsp['items'] %}{% if k in ['Габарити (ШхДхВ), мм','Cпальне місце','Жорсткість','Висота','Розмір','Колір','Країна виробник','Механізм','Наповнення','Ширина (см)','Глибина (см)'] and keys|length < 4 and (k not in keys|map(attribute=0)|list) %}{% set _ = keys.append((k, v)) %}{% endif %}{% endfor %}{% endfor %}
+      {% if keys %}
+      <dl class="keyspecs" style="margin:0">{% for k, v in keys %}<div><dt>{{ k|replace('Cпальне','Спальне') }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl>
+      {% endif %}
+
+      <div class="buy__help">
+        <span class="ava" aria-hidden="true">{{ i('chat') }}</span>
+        <p>Є питання щодо розміру, кольору чи комплектації? <a href="{{ CO.phone_free.h }}">{{ CO.phone_free.t }}</a> або <button type="button" data-modal="m-callback" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">замовте дзвінок</button></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- details -->
+  <div class="pinfo">
+    <nav class="pinfo__nav" aria-label="Розділи товару" data-spy>
+      {% if p.specs %}<a href="#specs">Характеристики</a>{% endif %}
+      {% if p.desc %}<a href="#about">Опис</a>{% endif %}
+      <a href="#delivery">Доставка і оплата</a>
+      <a href="#reviews">Відгуки{% if p.reviewsList %} ({{ p.reviewsList|length }}){% endif %}</a>
+    </nav>
+    <div>
+      {% if p.specs %}
+      <section class="pinfo__sec" id="specs">
+        <h2>Характеристики</h2>
+        <div class="specs">
+          {% for gsp in p.specs %}
+          <div>
+            {% if gsp.g and gsp.g not in ['Сортировки ( основные )'] %}<h3>{{ gsp.g }}</h3>{% endif %}
+            <dl>{% for k, v in gsp['items'] %}<div><dt>{{ k|replace('Cпальне','Спальне') }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      {% if p.desc %}
+      <section class="pinfo__sec" id="about">
+        <h2>Опис</h2>
+        <div class="prose" style="max-width:760px">
+          {% set ns = namespace(inlist=false) %}
+          {% for tag, t in p.desc %}
+            {% if tag == 'li' and not ns.inlist %}<ul>{% set ns.inlist = true %}{% endif %}
+            {% if tag != 'li' and ns.inlist %}</ul>{% set ns.inlist = false %}{% endif %}
+            {% if tag == 'li' %}<li>{{ t }}</li>{% elif tag in ['h2','h3','h4'] %}<h3>{{ t }}</h3>{% else %}<p>{{ t }}</p>{% endif %}
+          {% endfor %}
+          {% if ns.inlist %}</ul>{% endif %}
+        </div>
+      </section>
+      {% endif %}
+
+      <section class="pinfo__sec" id="delivery">
+        <h2>Доставка і оплата</h2>
+        <div class="dp">
+          <div class="dp__it">
+            <h3>{{ i('truck') }}Доставка</h3>
+            {% if p.np %}
+            <ul>
+              <li><span>Нова Пошта — на відділення</span><b>{{ p.np[0]|fmt }} ₴</b></li>
+              {% if p.np[1] %}<li><span>Нова Пошта — адресна</span><b>{{ p.np[1]|fmt }} ₴</b></li>{% endif %}
+              <li><span>Кур’єр по Києву, замовлення від 11 000 ₴</span><b>безкоштовно</b></li>
+              <li><span>Самовивіз зі складу в Києві</span><b>безкоштовно</b></li>
+            </ul>
+            <p class="muted" style="font-size:13px">Кур’єр зв’яжеться з вами за день до доставки. Послуги вантажників оплачуються окремо.</p>
+            {% else %}
+            <ul>
+              <li><span>На відділення Нової Пошти</span><b>за тарифами</b></li>
+              <li><span>Адресна — до під’їзду чи воріт</span><b>за тарифами</b></li>
+              <li><span>Підйом на поверх</span><b>за домовленістю</b></li>
+            </ul>
+            <p class="muted" style="font-size:13px">Вартість залежить від ваги й габаритів — орієнтовну суму менеджер назве під час оформлення.</p>
+            {% endif %}
+          </div>
+          <div class="dp__it">
+            <h3>{{ i('card') }}Оплата</h3>
+            <ul>
+              <li><span>Накладений платіж</span><b>при отриманні</b></li>
+              <li><span>Картка банку</span><b>онлайн</b></li>
+              <li><span>Рахунок-фактура</span><b>фіз. та юр. особи</b></li>
+              <li><span>Оплата частинами / кредит</span><b><a href="{{ R }}oplata/#rozstrochka" style="text-decoration:underline">умови</a></b></li>
+            </ul>
+            <p class="muted" style="font-size:13px">За будь-якого способу оплати ви отримуєте чек.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pinfo__sec" id="reviews">
+        <h2>Відгуки</h2>
+        {% if p.reviewsList %}
+        {% if p.rating %}<div class="rv-sum"><b>{{ '%.1f'|format(p.rating) }}</b><div>{{ stars(p.rating) }}<p class="muted" style="font-size:14px;margin-top:4px">{{ p.reviews }} {{ plural(p.reviews,'відгук','відгуки','відгуків') }} покупців</p></div></div>{% endif %}
+        <div class="rv-list">
+          {% for r in p.reviewsList[:12] %}
+          <article class="rv-it">
+            <div class="rv-it__h"><b>{{ r.n }}</b>{% if r.d %}<small>{{ r.d[8:10] }}.{{ r.d[5:7] }}.{{ r.d[:4] }}</small>{% endif %}</div>
+            {% if r.r %}{{ stars(r.r) }}{% endif %}
+            <p>{{ r.t }}</p>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="rv-sum"><p>Відгуків про цей товар ще немає. Купували його? Поділіться враженнями з менеджером — ми додамо ваш відгук.</p></div>
+        {% endif %}
+      </section>
+    </div>
+  </div>
+</div>
+
+{% if related %}
+<section class="sec sec--white" aria-labelledby="rel-t">
+  <div class="wrap">
+    <div class="head"><div class="head__t"><p class="eyebrow">{{ c.name }}</p><h2 class="h2" id="rel-t">Схожі товари</h2></div><div class="rail__nav" data-rail-nav="rel"><button type="button" data-dir="-1" aria-label="Назад">{{ i('left') }}</button><button type="button" data-dir="1" aria-label="Далі">{{ i('right') }}</button></div></div>
+    <div class="rail" data-rail="rel"><div class="rail__track">{% for r in related %}{{ card(r, R) }}{% endfor %}</div></div>
+  </div>
+</section>
+{% endif %}
+
+<div class="sbar" data-sbar>
+  <div><span class="price{% if p.old %} is-sale{% endif %}">{{ p.price|fmt }}<small>₴</small></span>{% if p.old %}<s style="display:block;font-size:12px;color:var(--muted)">{{ p.old|fmt }} ₴</s>{% endif %}</div>
+  <button class="btn" type="button" data-add-pdp>{{ i('cart-plus') }}Купити</button>
+</div>
+
+<div class="lb" data-lb role="dialog" aria-modal="true" aria-label="Перегляд фото">
+  <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" data-lb-img>
+  <button class="lb-x" type="button" data-lb-close aria-label="Закрити">{{ i('x') }}</button>
+  <button class="lb-p" type="button" data-lb-dir="-1" aria-label="Попереднє">{{ i('left') }}</button>
+  <button class="lb-n" type="button" data-lb-dir="1" aria-label="Наступне">{{ i('right') }}</button>
+</div>
+{% endblock %}

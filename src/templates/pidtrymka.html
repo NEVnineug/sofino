@@ -1,0 +1,29 @@
+{% extends '_page.html' %}{% set page_title = 'Служба підтримки' %}
+{% from '_macros.html' import i, phone_field, name_field, done, policy %}
+{% block intro %}<p class="lead">Ласкаво просимо до служби підтримки клієнтів «Софіно». Тут можна дізнатися статус замовлення або подати гарантійне звернення.</p>{% endblock %}
+{% block content %}
+<div class="banks">
+  <section class="co-sec" id="status">
+    <h2>{{ i('box') }} Статус замовлення</h2>
+    <form class="form" data-lead="status" novalidate>
+      <div class="field"><label for="st-n">Номер замовлення</label><input class="input" id="st-n" name="order" inputmode="numeric" placeholder="Напр.: 123456"></div>
+      {{ phone_field('st-phone', 'Телефон, вказаний у замовленні') }}
+      <button class="btn btn--block" type="submit">Дізнатися статус</button>
+      {{ policy(R) }}
+    </form>
+    {{ done('Запит отримано', 'Менеджер перевірить замовлення та повідомить статус телефоном або в месенджері.') }}
+  </section>
+  <section class="co-sec" id="warranty">
+    <h2>{{ i('shield') }} Гарантійне звернення</h2>
+    <form class="form" data-lead="warranty" novalidate>
+      {{ name_field('w-name', True) }}
+      {{ phone_field('w-phone') }}
+      <div class="field"><label for="w-p">Товар і номер замовлення</label><input class="input" id="w-p" name="product" placeholder="Назва товару, № замовлення"></div>
+      <div class="field"><label for="w-t">Опишіть проблему</label><textarea class="textarea" id="w-t" name="message" placeholder="Що сталося?"></textarea></div>
+      <button class="btn btn--block" type="submit">Надіслати звернення</button>
+      <p class="form__note">Фото чека та заводської етикетки надішліть на <a href="mailto:{{ CO.email }}">{{ CO.email }}</a> або в <a href="{{ CO.viber }}">Viber</a>.</p>
+    </form>
+    {{ done('Звернення прийнято', 'Кожне звернення перевіряє керівництво. Коли його візьмуть у роботу, вам надійде SMS-повідомлення.') }}
+  </section>
+</div>
+{% endblock %}

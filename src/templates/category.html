@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import i, sun, card, stars, crumbs %}
+{% block head %}
+{% if c.count and c.low %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":{{ json.dumps(c.h1)|safe }},"url":"{{ canonical }}","offers":{"@type":"AggregateOffer","priceCurrency":"UAH","lowPrice":{{ c.low }},"offerCount":{{ c.count }}}{% if c.rating and c.rcount %},"aggregateRating":{"@type":"AggregateRating","ratingValue":{{ c.rating }},"ratingCount":{{ c.rcount }}}{% endif %}}</script>{% endif %}
+{% if c.faq %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for f in c.faq %}{"@type":"Question","name":{{ json.dumps(f.q)|safe }},"acceptedAnswer":{"@type":"Answer","text":{{ json.dumps(f.a)|safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>{% endif %}
+{% endblock %}
+{% block main %}
+<div class="wrap">
+  {% set g = GROUPS|selectattr('id','equalto',c.group)|first if c.group else none %}
+  {{ crumbs([('Каталог','katalog/')] + ([(g.name, 'katalog/#' ~ g.id)] if g else []) + [(c.name, none)], R) }}
+  <header class="phead">
+    <h1>{{ c.h1 }}</h1>
+    <div class="phead__meta">
+      {% if c.count %}<span><b>{{ c.count }}</b> {{ plural(c.count,'модель','моделі','моделей') }} у каталозі</span>{% endif %}
+      {% if c.low %}<span>ціни від <b>{{ c.low|fmt }} ₴</b></span>{% endif %}
+      {% if c.rating and c.rcount %}<span class="rt">{{ stars(c.rating) }}<b>{{ '%.2f'|format(c.rating) }}</b> · {{ c.rcount|fmt }} {{ plural(c.rcount,'оцінка','оцінки','оцінок') }}</span>{% endif %}
+      <span class="rt">{{ i('shield') }}Офіційна гарантія</span>
+    </div>
+    {% if sibs|length > 1 %}
+    <nav class="subcats" aria-label="Підкатегорії">
+      {% for s in sibs %}<a class="chip{% if s == c.slug %} is-on{% endif %}" href="{{ R }}{{ s }}/"{% if s == c.slug %} aria-current="page"{% endif %}>{{ cats[s].name }}</a>{% endfor %}
+    </nav>
+    {% endif %}
+  </header>
+
+  <div class="cat" data-catalog>
+    <aside class="filters" id="filters" aria-label="Фільтри">
+      <div class="fgroup">
+        <h3>Ціна, ₴</h3>
+        <div class="prange">
+          <label class="sr" for="f-min">Мінімальна ціна</label><input class="input" id="f-min" type="number" inputmode="numeric" min="0" placeholder="від" data-f-min>
+          <label class="sr" for="f-max">Максимальна ціна</label><input class="input" id="f-max" type="number" inputmode="numeric" min="0" placeholder="до" data-f-max>
+        </div>
+      </div>
+      <div class="fgroup">
+        <h3>Пропозиції</h3>
+        <label class="check"><input type="checkbox" data-f-flag="sale"><span>Зі знижкою</span></label>
+        <label class="check"><input type="checkbox" data-f-flag="avail"><span>В наявності</span></label>
+      </div>
+      {% if sizes|length > 1 %}
+      <div class="fgroup">
+        <h3>Розмір спального місця</h3>
+        {% for s, n in sizes %}<label class="check"><input type="checkbox" data-f="size" value="{{ s }}"><span>{{ s }}</span><small>{{ n }}</small></label>{% endfor %}
+      </div>
+      {% endif %}
+      {% if hards|length > 1 %}
+      <div class="fgroup">
+        <h3>Жорсткість</h3>
+        {% for s, n in hards %}<label class="check"><input type="checkbox" data-f="hard" value="{{ s }}"><span>{{ s }}</span><small>{{ n }}</small></label>{% endfor %}
+      </div>
+      {% endif %}
+      {% if brands|length > 1 %}
+      <div class="fgroup">
+        <h3>Бренд</h3>
+        {% for s, n in brands %}<label class="check"><input type="checkbox" data-f="brand" value="{{ s }}"><span>{{ s }}</span><small>{{ n }}</small></label>{% endfor %}
+      </div>
+      {% endif %}
+      <div class="fgroup" style="border:0">
+        <button class="btn btn--ghost btn--sm btn--block" type="button" data-f-reset>Скинути фільтри</button>
+      </div>
+    </aside>
+
+    <div>
+      <div class="toolbar">
+        <div class="toolbar__l">
+          <button class="btn btn--ghost btn--sm btn-filter" type="button" data-open="fdrawer">{{ i('filter') }}Фільтри</button>
+          <span class="toolbar__count" data-count aria-live="polite">{{ c.products|length }} {{ plural(c.products|length,'товар','товари','товарів') }}</span>
+          <div class="active-f" data-active-f></div>
+        </div>
+        <label class="sr" for="sort">Сортування</label>
+        <select class="select" id="sort" data-sort>
+          <option value="pop">Спочатку популярні</option>
+          <option value="asc">Спочатку дешевші</option>
+          <option value="desc">Спочатку дорожчі</option>
+          <option value="disc">Найбільша знижка</option>
+        </select>
+      </div>
+      <div class="pgrid" data-grid>
+        {% for p in c.products %}
+        {{ card(p, R, lazy=(loop.index > 4)) }}
+        {% if loop.index == 8 %}
+        <div class="inline-lead" data-keep>
+          {{ sun() }}
+          <div><b>Не знайшли потрібну модель чи розмір?</b><span>Менеджер підбере варіанти під ваш запит і бюджет — безкоштовно.</span></div>
+          <button class="btn btn--sun" type="button" data-modal="m-consult">Підібрати {{ c.name|lower }}</button>
+        </div>
+        {% endif %}
+        {% endfor %}
+        <div class="empty" data-empty hidden>
+          <b class="h3">За такими фільтрами нічого не знайдено</b>
+          <p class="muted">Спробуйте змінити параметри або попросіть менеджера підібрати модель.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn btn--ghost" type="button" data-f-reset>Скинути фільтри</button><button class="btn" type="button" data-modal="m-consult">Допомогти з вибором</button></div>
+        </div>
+      </div>
+      {% if c.count and c.count > c.products|length %}
+      <div class="more-note">
+        <p>На сторінці — <b>{{ c.products|length }}</b> найпопулярніших моделей. Загалом у розділі {{ c.count }} {{ plural(c.count,'модель','моделі','моделей') }}: інші розміри, кольори та модифікації менеджер підбере за вашим запитом.</p>
+        <button class="btn btn--ink" type="button" data-modal="m-consult">Отримати підбірку</button>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% if c.faq %}
+<section class="sec sec--white sec--tight" aria-labelledby="cfaq">
+  <div class="wrap faq">
+    <div class="faq__l"><p class="eyebrow">Питання та відповіді</p><h2 class="h2" id="cfaq">Популярні питання</h2></div>
+    <div class="acc">
+      {% for f in c.faq %}
+      <details{% if loop.first %} open{% endif %}><summary>{{ f.q }}<i></i></summary><div class="acc__a"><p>{{ f.a }}</p>
+        {% set links = [] %}{% for t, h in f.links %}{% set path = h|replace('https://sofino.ua','')|trim('/') ~ '/' %}{% if path in PATHS %}{% set _ = links.append((t, path)) %}{% endif %}{% endfor %}
+        {% if links %}<ul>{% for t, path in links[:6] %}<li><a href="{{ R }}{{ path }}">{{ t }}</a></li>{% endfor %}</ul>{% endif %}
+      </div></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="sec sec--tight" aria-label="Допомога">
+  <div class="wrap">
+    <div class="ship" style="margin-top:0">
+      <div class="ship__it">{{ i('shield') }}<b>Офіційна гарантія</b><span>На всі товари — від виробника</span></div>
+      <div class="ship__it">{{ i('truck') }}<b>Доставка 1–2 дні</b><span>В обласні центри, 3–5 днів — у віддалені населені пункти</span></div>
+      <div class="ship__it">{{ i('wallet') }}<b>Оплата частинами</b><span>3 платежі без переплат від ПриватБанку</span></div>
+      <div class="ship__it">{{ i('return') }}<b>14 днів на повернення</b><span>Для товарів належної якості</span></div>
+    </div>
+  </div>
+</section>
+
+{% if c.seo %}
+<section class="sec sec--tight sec--alt" aria-labelledby="seo-t">
+  <div class="wrap about">
+    <h2 class="h2" id="seo-t" style="font-size:clamp(1.5rem,1.2rem + 1vw,2rem)">{{ c.h1 }}: як обрати</h2>
+    <div>
+      <div class="prose clamp" data-clamp>
+        {% set ns = namespace(inlist=false) %}
+        {% for tag, t in c.seo %}
+          {% if tag == 'li' and not ns.inlist %}<ul>{% set ns.inlist = true %}{% endif %}
+          {% if tag != 'li' and ns.inlist %}</ul>{% set ns.inlist = false %}{% endif %}
+          {% if tag == 'li' %}<li>{{ t }}</li>{% elif tag in ['h2','h3'] %}<h3>{{ t }}</h3>{% else %}<p>{{ t }}</p>{% endif %}
+        {% endfor %}
+        {% if ns.inlist %}</ul>{% endif %}
+      </div>
+      <button class="link-arrow" type="button" data-clamp-btn style="margin-top:12px">Читати повністю</button>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- filters drawer (mobile) -->
+<div class="drawer drawer--left" id="fdrawer" aria-hidden="true">
+  <div class="drawer__scrim" data-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="fd-t">
+    <div class="drawer__hd"><h2 id="fd-t">Фільтри</h2><button class="icon-btn" type="button" data-close aria-label="Закрити">{{ i('x') }}</button></div>
+    <div class="drawer__bd" data-fdrawer-body></div>
+    <div class="drawer__ft"><button class="btn btn--block" type="button" data-close data-f-show>Показати</button></div>
+  </div>
+</div>
+{% endblock %}

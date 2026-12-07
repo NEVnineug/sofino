@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>Переадресація…</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ SITE_URL }}/{{ to }}">
+<meta http-equiv="refresh" content="0; url={{ R }}{{ to }}">
+<script>location.replace({{ json.dumps(R ~ to)|safe }})</script>
+</head><body><p>Сторінку переміщено: <a href="{{ R }}{{ to }}">перейти</a>.</p></body></html>

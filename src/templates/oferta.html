@@ -1,0 +1,7 @@
+{% extends '_page.html' %}{% set page_title = 'Договір публічної оферти' %}
+{% block content %}
+
+<div class="prose" style="max-width:820px">
+{% for tag, t in OFERTA %}{% if tag in ['h2','h3'] %}<h2>{{ t }}</h2>{% else %}<p>{{ t }}</p>{% endif %}{% endfor %}
+</div>
+{% endblock %}

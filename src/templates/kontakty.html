@@ -1,0 +1,29 @@
+{% extends '_page.html' %}{% set page_title = 'Контакти' %}
+{% from '_macros.html' import i %}
+{% block intro %}<p class="lead">Зв’яжіться з нами зручним способом — телефоном, у месенджері чи поштою. Продавці та онлайн-чат працюють {{ CO.hours_sales }}.</p>{% endblock %}
+{% block content %}
+<div class="contacts">
+  <div class="ccard"><h3>Безкоштовна лінія</h3><a class="big" href="{{ CO.phone_free.h }}">{{ CO.phone_free.t }}</a><p>Call-центр: {{ CO.hours_call }}</p></div>
+  <div class="ccard"><h3>Мобільні телефони</h3><ul>{% for p in CO.phones %}<li><a href="{{ p.h }}">{{ p.t }}</a> <span class="muted">· {{ p.op }}</span></li>{% endfor %}</ul><p>Продавці: {{ CO.hours_sales }}</p></div>
+  <div class="ccard"><h3>Месенджери</h3><div style="display:grid;gap:8px"><a class="msg-btn msg-btn--tg" href="{{ CO.telegram }}" target="_blank" rel="noopener">{{ i('telegram') }}Telegram</a><a class="msg-btn msg-btn--vb" href="{{ CO.viber }}">{{ i('viber') }}Viber</a></div><p>Чат онлайн: {{ CO.hours_sales }}</p></div>
+  <div class="ccard"><h3>Електронна пошта</h3><a class="big" style="font-size:1.1rem;word-break:break-all" href="mailto:{{ CO.email }}">{{ CO.email }}</a><p>Продажі, гарантія, співпраця та реклама</p></div>
+  <div class="ccard"><h3>Гарантійні звернення</h3><a class="big" href="{{ CO.warranty_phone.h }}">{{ CO.warranty_phone.t }}</a><p><a href="{{ R }}pidtrymka/#warranty" style="text-decoration:underline">Заповнити форму онлайн</a></p></div>
+  <div class="ccard"><h3>Де ми знаходимося</h3><ul><li><b>Юридична адреса:</b> {{ CO.legal_addr }}</li><li><b>Склад:</b> <a href="{{ CO.warehouse_map }}" target="_blank" rel="noopener">{{ CO.warehouse }}</a></li></ul></div>
+</div>
+<p class="muted" style="font-size:14px">Для підвищення якості обслуговування ми можемо записувати дзвінки та повідомлення.</p>
+
+<section class="block" id="showroom">
+  <h2>Одеса · {{ CO.showroom.name }}</h2>
+  <div class="contacts">
+    <div class="ccard"><h3>Адреса</h3><p style="color:var(--ink);font-weight:600">{{ CO.showroom.addr }}</p><a class="link-arrow" href="{{ CO.showroom.map }}" target="_blank" rel="noopener">Прокласти маршрут {{ i('arrow') }}</a></div>
+    <div class="ccard"><h3>Телефон</h3><a class="big" href="{{ CO.showroom.phone.h }}">{{ CO.showroom.phone.t }}</a></div>
+    <div class="ccard"><h3>Режим роботи</h3><p style="color:var(--ink)">{{ CO.showroom.hours }}</p></div>
+  </div>
+  <div class="gallery">
+    {% for f, alt in [('devual_1_zal','Зал шоу-руму'),('devual_2_zal','Зал шоу-руму'),('devual_3_fasad','Фасад'),('devual_4_vhid','Вхід'),('devual_5_interier','Інтер’єр'),('devual_6_karnyzy','Карнизи та текстиль')] %}
+    <a href="{{ R }}assets/img/ui/{{ f }}.webp" target="_blank" rel="noopener"><img src="{{ R }}assets/img/ui/{{ f }}.webp" alt="Шоу-рум «Девуаль», Одеса — {{ alt }}" width="750" height="1000" loading="lazy"></a>
+    {% endfor %}
+  </div>
+  <div class="map" data-map="{{ CO.showroom.embed }}"><button class="btn btn--ghost" type="button" style="margin:auto;display:flex;height:100%;width:100%;border:0;border-radius:0" data-map-load>{{ i('pin') }}Показати карту</button></div>
+</section>
+{% endblock %}

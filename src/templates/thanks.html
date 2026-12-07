@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import i %}
+{% block main %}
+<div class="wrap thanks">
+  <div class="done__ic">{{ i('check') }}</div>
+  <h1>Дякуємо! Замовлення прийнято</h1>
+  <p class="lead" data-thanks-t>Менеджер зв’яжеться з вами найближчим часом, щоб підтвердити наявність, вартість доставки та зручний час. Продавці працюють {{ CO.hours_sales }}.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+    <a class="btn btn--lg" href="{{ R or './' }}">На головну</a>
+    <a class="btn btn--lg btn--ghost" href="{{ R }}katalog/">Продовжити покупки</a>
+  </div>
+  <p class="muted">Терміново? Телефонуйте <a href="{{ CO.phone_free.h }}"><b>{{ CO.phone_free.t }}</b></a> або пишіть у <a href="{{ CO.viber }}"><b>Viber</b></a>.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,307 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import i, sun, card, stars, phone_field, name_field, channel_seg, done, policy %}
+{% block preload %}<link rel="preload" as="image" href="{{ R }}assets/img/ui/hero.webp" imagesrcset="{{ R }}assets/img/ui/hero-560.webp 560w, {{ R }}assets/img/ui/hero.webp 855w" imagesizes="(max-width:960px) 92vw, 600px" fetchpriority="high">{% endblock %}
+{% block main %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Інтернет-магазин меблів Софіно</p>
+        <h1>Меблі для всього дому — <em>напряму</em> від виробників</h1>
+        <p class="hero__sub">Понад 170 брендів українських виробників, офіційна гарантія на всі товари, доставка за 1–2 робочі дні в обласні центри та оплата частинами без переплат.</p>
+        <div class="hero__cta">
+          <a class="btn btn--lg" href="{{ R }}katalog/">Перейти до каталогу {{ i('arrow') }}</a>
+          <button class="btn btn--lg btn--ghost" type="button" data-modal="m-consult">Допоможіть обрати</button>
+        </div>
+        <div class="hero__quick">
+          <p>Популярне зараз:</p>
+          <ul>
+            {% for s in ['krovati','divani','matrasy','kukhni','shkafy-kupe'] %}
+            <li><a class="chip" href="{{ R }}{{ s }}/">{{ cats[s].name }} <span class="chip__p">від {{ cats[s].low|fmt }} ₴</span></a></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      <div class="hero__art">
+        {{ sun('hero__sun') }}
+        <div class="hero__img">
+          <img src="{{ R }}assets/img/ui/hero.webp" srcset="{{ R }}assets/img/ui/hero-560.webp 560w, {{ R }}assets/img/ui/hero.webp 855w" sizes="(max-width:960px) 92vw, 600px" width="855" height="855" alt="Спальня з м’яким ліжком і приліжковою тумбою у теплих бежевих тонах" fetchpriority="high">
+        </div>
+        <a class="hero__card" href="{{ R }}{{ hero_prod.path }}">
+          <img src="{{ R }}assets/img/p/{{ hero_prod.id }}-0-t.webp" alt="" width="84" height="84">
+          <span>
+            <span class="n">{{ hero_prod.name }}</span>
+            <span class="pr">{% if hero_prod.old %}<s>{{ hero_prod.old|fmt }} ₴</s>{% endif %}<span class="price">{{ hero_prod.price|fmt }}<small>₴</small></span></span>
+          </span>
+          {% if hero_prod.disc %}<span class="badge badge--sale">−{{ hero_prod.disc }}%</span>{% endif %}
+        </a>
+        <div class="stamp">{{ sun() }}<span><b>14</b>днів на обмін і повернення</span></div>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>10+ років</b><span>продаємо меблі з доставкою по всій Україні</span></div>
+      <div class="fact"><b>170+</b><span>брендів і виробників у каталозі</span></div>
+      <div class="fact"><b>1–2 дні</b><span>доставка в обласні центри, 3–5 днів — у віддалені населені пункти</span></div>
+      <div class="fact"><b>до 24 міс.</b><span>розстрочка, або 3 платежі без переплат від ПриватБанку</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="sec sec--white" aria-labelledby="cats-t">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="head__t"><p class="eyebrow">Каталог</p><h2 class="h2" id="cats-t">Що облаштовуємо?</h2></div>
+      <a class="link-arrow" href="{{ R }}katalog/">Усі категорії {{ i('arrow') }}</a>
+    </div>
+    <div class="bento">
+      {% for s in bento %}{% set c = cats[s] %}
+      {% set size = 'xl' if loop.index == 1 else ('l' if loop.index <= 3 else ('m' if loop.index <= 6 else 's')) %}
+      <a class="tile tile--{{ size }}{% if loop.index in [4,9,12] %} tile--sand{% endif %} rv" href="{{ R }}{{ s }}/">
+        <div class="tile__t"><h3>{{ c.name }}</h3>{% if c.count %}<span>{{ c.count }} {{ plural(c.count,'модель','моделі','моделей') }}</span>{% endif %}</div>
+        {% if c.low %}<span class="tile__from">від <b>{{ c.low|fmt }} ₴</b></span>{% endif %}
+        {% if c.img %}<img class="tile__img" src="{{ R }}{{ c.img }}" alt="" width="500" height="425" loading="lazy" decoding="async">{% endif %}
+      </a>
+      {% endfor %}
+      <a class="tile tile--s tile--all rv" href="{{ R }}katalog/">
+        {{ sun() }}
+        <div class="tile__t"><h3>Весь каталог</h3><span>{{ GROUPS|map(attribute='cats')|map('length')|sum }} категорій меблів і текстилю</span></div>
+        <span class="arrow">{{ i('arrow') }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<section class="sec" aria-labelledby="promo-t">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="head__t"><p class="eyebrow" style="color:var(--sale)">Акції та пропозиції</p><h2 class="h2" id="promo-t">Вигідно зараз</h2><p class="lead">Знижки, подарунки до покупки та безкоштовна доставка. Співпрацюємо напряму з виробниками, тому акції з’являються у нас одними з перших.</p></div>
+      <div class="rail__nav" data-rail-nav="promo"><button type="button" data-dir="-1" aria-label="Назад">{{ i('left') }}</button><button type="button" data-dir="1" aria-label="Далі">{{ i('right') }}</button></div>
+    </div>
+    <div class="rail" data-rail="promo">
+      <div class="rail__track">{% for p in akcii %}{{ card(p, R) }}{% endfor %}</div>
+    </div>
+    <div style="margin-top:28px"><a class="link-arrow" href="{{ R }}akcii/">Усі акційні пропозиції {{ i('arrow') }}</a></div>
+  </div>
+</section>
+
+<!-- HITS -->
+<section class="sec sec--white" aria-labelledby="hits-t">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="head__t"><p class="eyebrow">Популярне</p><h2 class="h2" id="hits-t">Те, що обирають найчастіше</h2></div>
+      <div class="tabs" role="tablist" aria-label="Категорії">
+        {% for s in hits %}<button class="tab" type="button" role="tab" id="tab-{{ s }}" aria-controls="panel-{{ s }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ 0 if loop.first else -1 }}">{{ cats[s].name }}</button>{% endfor %}
+      </div>
+    </div>
+    {% for s, list in hits.items() %}
+    <div role="tabpanel" id="panel-{{ s }}" aria-labelledby="tab-{{ s }}" {% if not loop.first %}hidden{% endif %}>
+      <div class="pgrid">{% for p in list %}{{ card(p, R) }}{% endfor %}</div>
+      <div style="margin-top:28px;display:flex;justify-content:center"><a class="btn btn--ghost" href="{{ R }}{{ s }}/">Дивитися всі: {{ cats[s].name|lower }}{% if cats[s].count %} ({{ cats[s].count }}){% endif %} {{ i('arrow') }}</a></div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- CONSULT -->
+<section class="sec" aria-labelledby="consult-t">
+  <div class="wrap">
+    <div class="consult rv">
+      <div class="consult__l">
+        {{ sun() }}
+        <p class="eyebrow" style="color:#CFEBDA">Безкоштовний підбір</p>
+        <h2 id="consult-t">Нема часу вибирати? Підберемо за вас</h2>
+        <p>Розкажіть, що шукаєте, — менеджер дасть пораду й запропонує кілька моделей, які підходять за розміром, стилем і бюджетом.</p>
+        <ul>
+          <li>{{ i('check-c') }}Відповімо на питання про матеріали, розміри й комплектацію</li>
+          <li>{{ i('check-c') }}Розповімо про актуальні акції та знижки</li>
+          <li>{{ i('check-c') }}Допоможемо оформити розстрочку чи кредит</li>
+        </ul>
+      </div>
+      <div class="consult__r">{% with qid='hq' %}{% include '_quiz.html' %}{% endwith %}</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec sec--white" aria-labelledby="why-t">
+  <div class="wrap why">
+    <div class="why__l rv">
+      <p class="eyebrow">Чому Софіно</p>
+      <h2 class="h2" id="why-t">Купувати меблі онлайн — спокійно</h2>
+      <p class="lead">Ми юридична особа, платник ПДВ, і працюємо офіційно згідно із законодавством України. За кожним товаром стоїть виробник, який відповідає за гарантійне обслуговування.</p>
+      <div><button class="btn btn--ink" type="button" data-modal="m-callback">{{ i('phone') }}Поставити питання менеджеру</button></div>
+    </div>
+    <div class="why__list">
+      <div class="why__it rv"><span class="why__ic">{{ i('shield') }}</span><h3>Офіційна гарантія</h3><p>Гарантія є на всіх товарах. Виробники несуть повну відповідальність за гарантійне обслуговування продукції.</p></div>
+      <div class="why__it rv"><span class="why__ic">{{ i('factory') }}</span><h3>Без посередників</h3><p>Співпрацюємо напряму з виробниками — тому акційні пропозиції та знижки з’являються у нас одними з перших.</p></div>
+      <div class="why__it rv"><span class="why__ic">{{ i('flag') }}</span><h3>Український виробник</h3><p>У каталозі — меблі відомих українських фабрик, які вже давно заслужили довіру покупців. Підтримуємо вітчизняну економіку.</p></div>
+      <div class="why__it rv"><span class="why__ic">{{ i('truck') }}</span><h3>Доставка додому</h3><p>1–2 робочі дні в обласні центри, 3–5 днів — у віддалені населені пункти. Можливий підйом на поверх.</p></div>
+      <div class="why__it rv"><span class="why__ic">{{ i('wallet') }}</span><h3>Кредит або розстрочка</h3><p>Оплата частинами від ПриватБанку, кредит від ОТП Банку, Нової Пошти та сервісу «Плати Пізніше».</p></div>
+      <div class="why__it rv"><span class="why__ic">{{ i('return') }}</span><h3>14 днів на повернення</h3><p>Товар належної якості можна обміняти або повернути протягом 14 днів відповідно до Закону «Про захист прав споживачів».</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTS -->
+<section class="sec sec--ink" aria-labelledby="parts-t">
+  <div class="wrap parts">
+    <div class="parts__l rv">
+      <p class="eyebrow">Оплата частинами</p>
+      <h2 class="h2" id="parts-t">Меблі зараз — <span>оплата потім</span></h2>
+      <p class="lead">Усі товари магазину можна купити в кредит або розстрочку. Оберіть товар — менеджер підкаже найвигідніший варіант і допоможе з оформленням.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn btn--sun" type="button" data-modal="m-credit">Оформити розстрочку</button>
+        <a class="btn btn--line-light" href="{{ R }}oplata/#rozstrochka">Умови банків</a>
+      </div>
+    </div>
+    <div class="parts__list">
+      <div class="pp pp--hl rv"><span class="pp__bank">ПриватБанк · Оплата частинами</span><span class="pp__big">3 платежі<small>без переплат</small></span><p>Потрібна лише картка ПриватБанку — без паспорта, ІПН і довідки про доходи.</p></div>
+      <div class="pp rv"><span class="pp__bank">ПриватБанк · Миттєва розстрочка</span><span class="pp__big">до 24 міс.<small>2,9% на місяць</small></span><p>Дорогі покупки можна розбити на тривалий строк.</p></div>
+      <div class="pp rv"><span class="pp__bank">Нова Пошта · Посилка в кредит</span><span class="pp__big">до 12 платежів<small>ліміт до 100 000 грн</small></span><p>Ставка 0,00001% річних, комісія за обслуговування 2,5% на місяць.</p></div>
+      <div class="pp rv"><span class="pp__bank">ОТП Банк · «Плати Пізніше»</span><span class="pp__big">3 · 6 · 10<small>місяців або платежів</small></span><p>ОТП Банк — ліміт до 100 000 грн, «Плати Пізніше» — без обмеження максимальної суми.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="sec" aria-labelledby="how-t">
+  <div class="wrap">
+    <div class="head rv"><div class="head__t"><p class="eyebrow">Як ми працюємо</p><h2 class="h2" id="how-t">Від заявки до меблів у вашій кімнаті</h2></div><a class="link-arrow" href="{{ R }}dostavka/">Умови доставки {{ i('arrow') }}</a></div>
+    <ol class="steps">
+      <li class="step rv"><div class="step__n"><b>1</b><i></i></div><h3>Замовлення</h3><p>Оформіть на сайті, через «Купити в 1 клік» або за телефоном {{ CO.phone_free.t }}.</p></li>
+      <li class="step rv"><div class="step__n"><b>2</b><i></i></div><h3>Підтвердження</h3><p>Менеджер передзвонить, уточнить наявність, розмір, колір і вартість доставки та підйому.</p></li>
+      <li class="step rv"><div class="step__n"><b>3</b><i></i></div><h3>Доставка</h3><p>Новою Поштою на відділення, до під’їзду або до воріт приватного будинку.</p></li>
+      <li class="step rv"><div class="step__n"><b>4</b><i></i></div><h3>Перевірка при отриманні</h3><p>Огляньте упаковку, фурнітуру й скляні деталі в присутності експедитора.</p></li>
+    </ol>
+    <div class="ship">
+      <div class="ship__it rv">{{ i('box') }}<b>Відділення Нової Пошти</b><span>По всій Україні, вартість — за тарифами перевізника</span></div>
+      <div class="ship__it rv">{{ i('building') }}<b>Адресна доставка</b><span>До під’їзду багатоповерхівки або до воріт приватного будинку</span></div>
+      <div class="ship__it rv">{{ i('lift') }}<b>Підйом на поверх</b><span>За домовленістю, оплачується окремо. Скажіть, чи є вантажний ліфт</span></div>
+      <div class="ship__it rv">{{ i('store') }}<b>Самовивіз зі складу</b><span>{{ CO.warehouse }}</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec sec--white" aria-labelledby="rev-t">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="head__t"><p class="eyebrow">Відгуки покупців</p><h2 class="h2" id="rev-t">Що кажуть покупці</h2></div>
+      <div class="rail__nav" data-rail-nav="revs"><button type="button" data-dir="-1" aria-label="Назад">{{ i('left') }}</button><button type="button" data-dir="1" aria-label="Далі">{{ i('right') }}</button></div>
+    </div>
+    <div class="rev-top rv">
+      {% for c in rated[:4] %}<a class="rscore" href="{{ R }}{{ c.slug }}/"><b>{{ '%.1f'|format(c.rating) }}</b><span>{{ stars(c.rating) }}<br>{{ c.name }} · {{ c.rcount|fmt }} {{ plural(c.rcount,'оцінка','оцінки','оцінок') }}</span></a>{% endfor %}
+    </div>
+    <div class="rail" data-rail="revs">
+      <div class="rail__track revs">
+        {% for r in revs %}
+        <figure class="rv-card" style="margin:0">
+          {{ stars(r.r) }}
+          <blockquote class="rv-card__q" style="margin:0">{{ r.t }}</blockquote>
+          <figcaption class="rv-card__who"><span class="ava" aria-hidden="true">{{ r.n[:1] }}</span><span><b>{{ r.n }}</b><small>{{ r.d[8:10] }}.{{ r.d[5:7] }}.{{ r.d[:4] }}</small></span></figcaption>
+          <div class="rv-card__prod"><img src="{{ R }}assets/img/p/{{ r.p.id }}-0-t.webp" alt="" width="40" height="40" loading="lazy"><a href="{{ R }}{{ r.p.path }}">{{ r.p.name }}</a></div>
+        </figure>
+        {% endfor %}
+      </div>
+    </div>
+    <div style="margin-top:28px"><a class="link-arrow" href="{{ R }}vidguky/">Усі відгуки {{ i('arrow') }}</a></div>
+  </div>
+</section>
+
+<!-- SHOWROOM -->
+<section class="sec" aria-labelledby="show-t">
+  <div class="wrap show">
+    <div class="show__gal rv">
+      <a href="{{ R }}kontakty/#showroom"><img src="{{ R }}assets/img/ui/devual_1_zal.webp" alt="Зал шоу-руму «Девуаль» в Одесі" width="750" height="1000" loading="lazy"></a>
+      <a href="{{ R }}kontakty/#showroom"><img src="{{ R }}assets/img/ui/devual_5_interier.webp" alt="Інтер’єр шоу-руму «Девуаль»" width="761" height="1000" loading="lazy"></a>
+      <a href="{{ R }}kontakty/#showroom"><img src="{{ R }}assets/img/ui/devual_3_fasad.webp" alt="Фасад шоу-руму «Девуаль»" width="757" height="1000" loading="lazy"></a>
+    </div>
+    <div class="show__info rv">
+      <p class="eyebrow">Шоу-рум і склад</p>
+      <h2 class="h2" id="show-t">Хочете побачити наживо?</h2>
+      <p class="lead">Приходьте в інтер’єрний шоу-рум «Девуаль» в Одесі або заберіть замовлення самостійно з нашого складу в Києві.</p>
+      <div class="addr">
+        <div class="addr__it">{{ i('pin') }}<div><b>Одеса, шоу-рум «Девуаль»</b><span>{{ CO.showroom.addr }}</span><span>{{ CO.showroom.hours }}</span><span><a href="{{ CO.showroom.phone.h }}">{{ CO.showroom.phone.t }}</a> · <a href="{{ CO.showroom.map }}" target="_blank" rel="noopener">Прокласти маршрут</a></span></div></div>
+        <div class="addr__it">{{ i('store') }}<div><b>Київ, склад</b><span>{{ CO.warehouse }} — самовивіз за попередньою домовленістю</span><span><a href="{{ CO.warehouse_map }}" target="_blank" rel="noopener">Відкрити на карті</a></span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="sec sec--white" aria-labelledby="blog-t">
+  <div class="wrap">
+    <div class="head rv"><div class="head__t"><p class="eyebrow">Поради</p><h2 class="h2" id="blog-t">Як обрати ліжко без помилок</h2></div><a class="link-arrow" href="{{ R }}blog/">Усі статті {{ i('arrow') }}</a></div>
+    <div class="posts">
+      {% for b in blog %}
+      <a class="post rv" href="{{ R }}blog/{{ b.slug }}/"><div class="post__img"><img src="{{ R }}{{ b.img }}" alt="" width="600" height="450" loading="lazy"></div><span>Стаття · ліжка</span><h3>{{ b.h1 }}</h3></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" aria-labelledby="faq-t">
+  <div class="wrap faq">
+    <div class="faq__l rv">
+      <p class="eyebrow">Питання та відповіді</p>
+      <h2 class="h2" id="faq-t">Часті питання</h2>
+      <p class="lead">Не знайшли відповіді? Напишіть нам у месенджер або зателефонуйте — безкоштовно.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="msg-btn msg-btn--vb" style="padding:0 16px" href="{{ CO.viber }}">{{ i('viber') }}Viber</a>
+        <a class="msg-btn msg-btn--tg" style="padding:0 16px" href="{{ CO.telegram }}" target="_blank" rel="noopener">{{ i('telegram') }}Telegram</a>
+      </div>
+    </div>
+    <div class="acc rv">
+      {% include '_faq_general.html' %}
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec" style="padding-top:0" aria-labelledby="cta-t">
+  <div class="wrap">
+    <div class="cta rv">
+      {{ sun() }}
+      <div>
+        <h2 id="cta-t">Потрібна допомога з вибором чи замовленням?</h2>
+        <p>Залишайте заявку — ми передзвонимо у зручний для вас час, відповімо на всі питання та розповімо про акції.</p>
+        <div class="cta__phones"><a href="{{ CO.phone_free.h }}">{{ CO.phone_free.t }}</a>{% for p in CO.phones[:2] %}<a href="{{ p.h }}">{{ p.t }}</a>{% endfor %}</div>
+      </div>
+      <div class="cta__form">
+        <form class="form" data-lead="callback" novalidate>
+          {{ name_field('ft-name') }}
+          {{ phone_field('ft-phone') }}
+          <div class="field"><span class="lbl">Як з вами зв’язатися?</span>{{ channel_seg('channel') }}</div>
+          <button class="btn btn--block btn--lg" type="submit">Чекаю дзвінка</button>
+          {{ policy(R) }}
+        </form>
+        {{ done() }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT (SEO) -->
+<section class="sec sec--tight sec--alt" aria-labelledby="about-t">
+  <div class="wrap about">
+    <h2 class="h2" id="about-t" style="font-size:clamp(1.5rem,1.2rem + 1vw,2rem)">Інтернет-магазин меблів Софіно</h2>
+    <div>
+      <div class="prose clamp" data-clamp>
+        <p>Шукаєте меблі для дому? У нашому магазині можна знайти все необхідне для облаштування кухні, передпокою, вітальні, спальні, дитячої та офісу. У каталозі — великий вибір моделей від відомих українських виробників, які вже давно заслужили довіру покупців. Оплатити товар можна будь-яким зручним способом: оформити кредит, розстрочку або оплату частинами.</p>
+        <h3>Склад меблів</h3>
+        <p>У нас великий склад меблів. Ви можете оформити самовивіз зі складу в Києві або доставку в будь-яку точку України. Якщо потрібно, щоб меблі занесли на поверх, повідомте про це менеджеру під час оформлення замовлення.</p>
+        <h3>Салон меблів онлайн</h3>
+        <p>Обирайте меблі з різних розділів каталогу — всі вони структуровані для вашої зручності. Товари можна впорядкувати за ціною або популярністю. Тут ви знайдете новинки від провідних виробників України, а в розділі з акціями — максимально вигідні пропозиції.</p>
+        <h3>Понад 10 років на ринку</h3>
+        <p>Ми вже понад 10 років продаємо меблі по всій території України з доставкою прямо до будинку або воріт. Маєте питання, потрібна допомога у виборі чи хочете дізнатися більше про акції? Залишайте заявку — і ми передзвонимо у зручний для вас час. Приємних покупок!</p>
+      </div>
+      <button class="link-arrow" type="button" data-clamp-btn style="margin-top:12px">Читати повністю</button>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import i, crumbs %}
+{% block main %}
+<div class="wrap">
+  {{ crumbs([('Поради', none)], R) }}
+  <header class="phead"><h1>Поради з вибору меблів</h1><p class="lead">Відповіді на питання, які найчастіше ставлять нашим менеджерам.</p></header>
+  <div class="posts" style="padding-bottom:var(--sec)">
+    {% for b in blog %}<a class="post" href="{{ R }}blog/{{ b.slug }}/"><div class="post__img"><img src="{{ R }}{{ b.img }}" alt="" width="600" height="450" loading="lazy"></div><span>Стаття</span><h3>{{ b.h1 }}</h3></a>{% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import i, crumbs, phone_field, name_field, policy %}
+{% block main %}
+<div class="wrap">
+  {{ crumbs([('Кошик', none)], R) }}
+  <header class="phead"><h1>Оформлення замовлення</h1></header>
+  <div class="cart-page" data-checkout>
+    <form class="form" id="checkout" data-lead="order" novalidate style="gap:18px">
+      <section class="co-sec">
+        <h2><i>1</i>Товари</h2>
+        <div data-co-items></div>
+      </section>
+      <section class="co-sec">
+        <h2><i>2</i>Контактні дані</h2>
+        <div class="form__row">{{ name_field('co-name', True) }}{{ phone_field('co-phone') }}</div>
+        <div class="field"><label for="co-city">Місто або населений пункт <span class="req" aria-hidden="true">*</span></label><input class="input" id="co-city" name="city" autocomplete="address-level2" placeholder="Напр.: Київ" required><span class="err">Вкажіть місто</span></div>
+      </section>
+      <section class="co-sec">
+        <h2><i>3</i>Доставка</h2>
+        <div class="radio-cards">
+          <label class="rc"><input type="radio" name="delivery" value="Нова Пошта — відділення" checked><span><span><b>На відділення Нової Пошти</b><em>1–2 робочі дні в обласні центри, 3–5 — у віддалені населені пункти</em></span><i>за тарифами</i></span></label>
+          <label class="rc"><input type="radio" name="delivery" value="Адресна — до під’їзду"><span><span><b>Адресна доставка до під’їзду</b><em>Для багатоповерхових будинків</em></span><i>за тарифами</i></span></label>
+          <label class="rc"><input type="radio" name="delivery" value="Адресна — до воріт"><span><span><b>До воріт приватного будинку</b><em>Без занесення у двір</em></span><i>за тарифами</i></span></label>
+          <label class="rc"><input type="radio" name="delivery" value="Самовивіз — склад Київ"><span><span><b>Самовивіз зі складу в Києві</b><em>{{ CO.warehouse }}</em></span><i>безкоштовно</i></span></label>
+        </div>
+        <div class="field"><label for="co-addr">Відділення або адреса</label><input class="input" id="co-addr" name="address" placeholder="№ відділення або вулиця, будинок"></div>
+        <label class="check"><input type="checkbox" name="lift" value="Потрібен підйом на поверх" data-lift><span>Потрібен підйом на поверх <span class="muted">(оплачується окремо)</span></span></label>
+        <label class="check" data-lift-more hidden><input type="checkbox" name="cargo_lift" value="Є вантажний ліфт"><span>У будинку є вантажний ліфт</span></label>
+      </section>
+      <section class="co-sec">
+        <h2><i>4</i>Оплата</h2>
+        <div class="radio-cards">
+          <label class="rc"><input type="radio" name="payment" value="Накладений платіж" checked><span><span><b>Оплата при отриманні</b><em>Накладений платіж</em></span><i></i></span></label>
+          <label class="rc"><input type="radio" name="payment" value="Картка банку"><span><span><b>Карткою банку</b><em>Менеджер надішле реквізити після підтвердження</em></span><i></i></span></label>
+          <label class="rc"><input type="radio" name="payment" value="Оплата частинами / кредит"><span><span><b>Частинами або в кредит</b><em>ПриватБанк, ОТП Банк, Нова Пошта, Плати Пізніше</em></span><i></i></span></label>
+          <label class="rc"><input type="radio" name="payment" value="Рахунок-фактура"><span><span><b>Рахунок-фактура</b><em>Для фізичних і юридичних осіб</em></span><i></i></span></label>
+        </div>
+        <div class="field"><label for="co-com">Коментар до замовлення</label><textarea class="textarea" id="co-com" name="comment" placeholder="Розмір, колір, зручний час для дзвінка…"></textarea></div>
+      </section>
+    </form>
+    <aside class="co-sum">
+      <div class="co-sec">
+        <h2>Ваше замовлення</h2>
+        <div class="co-line"><span>Товари (<span data-co-qty>0</span>)</span><b data-co-sub>0 ₴</b></div>
+        <div class="co-line"><span>Доставка</span><b>за тарифами перевізника</b></div>
+        <div class="co-total"><span>До сплати</span><span class="price" data-co-total>0 ₴</span></div>
+        <button class="btn btn--block btn--lg" type="submit" form="checkout" data-co-submit>Підтвердити замовлення</button>
+        {{ policy(R) }}
+      </div>
+      <div class="note note--green">{{ i('phone') }}<div>Після оформлення менеджер передзвонить, щоб підтвердити наявність, вартість доставки та зручний час.</div></div>
+    </aside>
+  </div>
+  <div class="mc-empty" data-co-empty hidden style="padding:40px 0 var(--sec)">
+    {{ i('cart') }}
+    <h2 class="h3" style="color:var(--ink)">Кошик порожній</h2>
+    <p>Перегляньте каталог — у нас понад 170 брендів меблів для всього дому.</p>
+    <a class="btn" href="{{ R }}katalog/">Перейти до каталогу</a>
+  </div>
+</div>
+{% endblock %}

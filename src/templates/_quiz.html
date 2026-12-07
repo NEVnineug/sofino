@@ -1,0 +1,31 @@
+{% from '_macros.html' import i, phone_field, name_field, channel_seg, done, policy %}
+<form class="quiz" data-lead="consult" data-quiz novalidate>
+  <div class="quiz__progress" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  <fieldset class="quiz__step on" data-step="1" style="border:0;padding:0;margin:0">
+    <legend class="quiz__q">Що шукаєте?<small>Крок 1 з 3 · можна обрати кілька</small></legend>
+    <div class="opts">
+      {% for v, ic in [('Ліжко','bed'),('Диван','sofa'),('Матрац','mattress'),('Кухня','kitchen'),('Шафа-купе','wardrobe'),('Спальня','bed'),('Крісло чи стілець','chair'),('Комод, тумба','box'),('Інше','help')] %}
+      <div class="opt"><input type="checkbox" id="{{ qid }}-w{{ loop.index }}" name="want" value="{{ v }}"><label for="{{ qid }}-w{{ loop.index }}">{{ i(ic) }}{{ v }}</label></div>
+      {% endfor %}
+    </div>
+    <div class="quiz__nav"><span></span><button class="btn" type="button" data-next>Далі {{ i('arrow') }}</button></div>
+  </fieldset>
+  <fieldset class="quiz__step" data-step="2" style="border:0;padding:0;margin:0">
+    <legend class="quiz__q">На який бюджет орієнтуєтесь?<small>Крок 2 з 3 · це допоможе менеджеру запропонувати варіанти</small></legend>
+    <div class="opts opts--row">
+      {% for v in ['До 10 000 ₴','10–20 000 ₴','20–40 000 ₴','Понад 40 000 ₴','Ще не знаю'] %}
+      <div class="opt"><input type="radio" id="{{ qid }}-b{{ loop.index }}" name="budget" value="{{ v }}"{% if loop.last %} checked{% endif %}><label for="{{ qid }}-b{{ loop.index }}">{{ v }}</label></div>
+      {% endfor %}
+    </div>
+    <div class="field"><label for="{{ qid }}-note">Розмір, колір чи інші побажання</label><input class="input" id="{{ qid }}-note" name="note" placeholder="Напр.: ліжко 160×200 з підйомним механізмом"></div>
+    <div class="quiz__nav"><button class="quiz__back" type="button" data-prev>← Назад</button><button class="btn" type="button" data-next>Далі {{ i('arrow') }}</button></div>
+  </fieldset>
+  <fieldset class="quiz__step" data-step="3" style="border:0;padding:0;margin:0">
+    <legend class="quiz__q">Куди надіслати підбірку?<small>Крок 3 з 3 · менеджер зв’яжеться у робочий час</small></legend>
+    <div class="form__row">{{ name_field(qid ~ '-name') }}{{ phone_field(qid ~ '-phone') }}</div>
+    <div class="field"><span class="lbl">Зручний спосіб зв’язку</span>{{ channel_seg('channel') }}</div>
+    <div class="quiz__nav"><button class="quiz__back" type="button" data-prev>← Назад</button><button class="btn btn--lg" type="submit">Отримати підбірку</button></div>
+    {{ policy(R) }}
+  </fieldset>
+</form>
+{{ done('Дякуємо! Запит отримано', 'Менеджер підбере кілька моделей за вашими побажаннями та зв’яжеться з вами у зручний спосіб.') }}

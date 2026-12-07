@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /koshyk/
+Disallow: /dyakuyemo/
+Disallow: /poshuk/
+Sitemap: https://sofino.ua/sitemap.xml

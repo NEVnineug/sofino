@@ -1,0 +1,19 @@
+{% extends '_page.html' %}{% set page_title = 'Відгуки покупців' %}
+{% from '_macros.html' import i, stars %}
+{% block intro %}<p class="lead">Що кажуть покупці про меблі й матраци, придбані в Софіно. Відгуки до конкретних моделей шукайте також на сторінках товарів.</p>{% endblock %}
+{% block content %}
+<div class="rev-top" style="margin:0">
+  {% for c in rated|sort(attribute='rcount', reverse=True) %}{% if loop.index <= 6 %}<a class="rscore" href="{{ R }}{{ c.slug }}/"><b>{{ '%.1f'|format(c.rating) }}</b><span>{{ stars(c.rating) }}<br>{{ c.name }} · {{ c.rcount|fmt }} {{ plural(c.rcount,'оцінка','оцінки','оцінок') }}</span></a>{% endif %}{% endfor %}
+</div>
+<div class="rv-page">
+  {% for r in revs %}
+  <article class="rv-it">
+    <div class="rv-it__h"><b>{{ r.n }}</b><small>{{ r.d[8:10] }}.{{ r.d[5:7] }}.{{ r.d[:4] }}</small></div>
+    {{ stars(r.r) }}
+    <p>{{ r.t }}</p>
+    <p class="rv-it__prod">Товар: <a href="{{ R }}{{ r.p.path }}">{{ r.p.name }}</a></p>
+  </article>
+  {% endfor %}
+</div>
+<div class="note note--green">{{ i('chat') }}<div>Купували в Софіно? Нам важлива ваша думка — напишіть у <a href="{{ CO.viber }}"><b>Viber</b></a> або <a href="{{ CO.telegram }}" target="_blank" rel="noopener"><b>Telegram</b></a>, і ми опублікуємо ваш відгук.</div></div>
+{% endblock %}

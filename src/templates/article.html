@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import i, sun, crumbs %}
+{% block ogtype %}article{% endblock %}
+{% block main %}
+<div class="wrap">
+  {{ crumbs([('Поради','blog/'), (b.h1, none)], R) }}
+  <div class="page" style="padding-top:20px;grid-template-columns:minmax(0,1fr) 300px">
+    <article class="article">
+      <h1 style="font-size:clamp(2rem,1.4rem + 2.4vw,3.25rem);margin-bottom:24px">{{ b.h1 }}</h1>
+      <div class="article__cover"><img src="{{ R }}{{ b.img }}" alt="{{ b.h1 }}" width="600" height="450"></div>
+      <div class="prose">
+        {% for tag, t in b.render %}
+          {% if tag == 'ul' %}<ul>{% for x in t %}<li>{{ x }}</li>{% endfor %}</ul>{% elif tag in ['h2','h3'] %}<h2>{{ t }}</h2>{% elif tag == 'li' %}<ul><li>{{ t }}</li></ul>{% else %}<p>{{ t }}</p>{% endif %}
+        {% endfor %}
+      </div>
+    </article>
+    <aside class="side" style="order:2">
+      <div class="side__help" style="display:grid">
+        <b>Підберемо ліжко під ваш запит</b>
+        <span class="muted">Розмір, матеріал, механізм — менеджер запропонує кілька моделей.</span>
+        <button class="btn btn--sm" type="button" data-modal="m-consult">Отримати підбірку</button>
+        <a class="link-arrow" href="{{ R }}krovati/">Каталог ліжок {{ i('arrow') }}</a>
+      </div>
+    </aside>
+  </div>
+  <section style="padding-bottom:var(--sec)">
+    <h2 class="h3" style="margin-bottom:20px">Інші статті</h2>
+    <div class="posts">{% for o in blog if o.slug != b.slug %}<a class="post" href="{{ R }}blog/{{ o.slug }}/"><div class="post__img"><img src="{{ R }}{{ o.img }}" alt="" width="600" height="450" loading="lazy"></div><h3>{{ o.h1 }}</h3></a>{% endfor %}</div>
+  </section>
+</div>
+{% endblock %}

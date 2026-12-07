@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import i, sun, crumbs %}
+{% block main %}
+<div class="wrap">
+  {{ crumbs([(page_title, none)], R) }}
+  <header class="phead"><h1>{{ page_title }}</h1>{% block intro %}{% endblock %}</header>
+  <div class="page">
+    <nav class="side" aria-label="Інформація для покупців">
+      {% for href, name, ic in [('dostavka/','Доставка','truck'),('oplata/','Оплата і розстрочка','card'),('garantiya/','Гарантія та повернення','shield'),('kontakty/','Контакти','pin'),('vidguky/','Відгуки','star'),('pidtrymka/','Служба підтримки','help'),('oferta/','Договір-оферта','doc')] %}
+      <a href="{{ R }}{{ href }}"{% if PATH == href %} aria-current="page"{% endif %}>{{ i(ic) }}{{ name }}</a>
+      {% endfor %}
+      <div class="side__help">
+        <span class="muted">Є питання?</span>
+        <b><a href="{{ CO.phone_free.h }}">{{ CO.phone_free.t }}</a></b>
+        <span class="muted">Безкоштовно, {{ CO.hours_call }}</span>
+        <button class="btn btn--ink btn--sm" type="button" data-modal="m-callback">Передзвоніть мені</button>
+      </div>
+    </nav>
+    <div class="content">{% block content %}{% endblock %}</div>
+  </div>
+</div>
+{% endblock %}
