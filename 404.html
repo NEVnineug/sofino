@@ -172,13 +172,109 @@
 </header>
 <div class="mega-scrim" data-mega-scrim></div>
 <main id="main">
-<div class="wrap e404">
-  <p class="num">4<svg class="sunmark" viewBox="-2 -2 104 104" aria-hidden="true" focusable="false"><path fill="currentColor" d="M93.5 50.0Q100.1 58.8 90.9 64.9Q94.1 75.4 83.3 78.0Q82.7 89.0 71.8 87.7Q67.4 97.8 57.6 92.8Q50.0 100.9 42.4 92.8Q32.6 97.8 28.3 87.7Q17.3 89.0 16.7 78.0Q5.9 75.4 9.1 64.9Q-0.1 58.8 6.5 50.0Q-0.1 41.2 9.1 35.1Q5.9 24.6 16.7 22.0Q17.3 11.0 28.2 12.3Q32.6 2.2 42.4 7.2Q50.0 -0.9 57.6 7.2Q67.4 2.2 71.7 12.3Q82.7 11.0 83.3 22.0Q94.1 24.6 90.9 35.1Q100.1 41.2 93.5 50.0Z"/></svg>4</p>
-  <h1 class="h2">Такої сторінки немає</h1>
-  <p class="lead">Можливо, її перемістили під час оновлення сайту. Спробуйте пошук або перейдіть до каталогу.</p>
-  <form class="search" action="poshuk/" role="search" style="width:min(520px,100%)"><svg class="" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><label class="sr" for="q-404">Пошук</label><input id="q-404" name="q" type="search" placeholder="Ліжко, диван, матрац…"><button type="submit">Знайти</button></form>
-  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn" href="katalog/">Каталог</a><a class="btn btn--ghost" href="./">На головну</a></div>
-</div>
+<style>
+.sf404{position:relative;overflow:hidden;padding-block:clamp(40px,6vw,88px) clamp(56px,8vw,112px)}
+.sf404__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(32px,5vw,72px);align-items:center}
+.sf404__text{display:grid;justify-items:start;gap:18px}
+.sf404 h1{font-size:clamp(2rem,1.3rem + 2.8vw,3.5rem)}
+.sf404 h1 em{font-style:normal;padding-inline:.06em;background:linear-gradient(transparent 64%,var(--sun-2) 64%,var(--sun-2) 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sf404 .lead{max-width:46ch}
+.sf404 .search{width:min(520px,100%);background:var(--white)}
+.sf404__cta{display:flex;flex-wrap:wrap;gap:12px}
+.sf404__label{font:600 var(--fs-sm)/1.2 var(--f-display);color:var(--muted);margin-top:6px}
+.sf404__chips{display:flex;flex-wrap:wrap;gap:8px}
+.sf404__call{display:flex;align-items:center;gap:12px;margin-top:6px;color:var(--muted);font-size:var(--fs-sm)}
+.sf404__call-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--green-50);color:var(--green-btn);flex:none}
+.sf404__call-ic svg{width:20px;height:20px}
+.sf404__call a{display:block;font:800 var(--fs-xl)/1.2 var(--f-display);color:var(--ink);letter-spacing:-.01em}
+.sf404__call a:hover{color:var(--green-btn)}
+.sf404__art{position:relative;width:100%;max-width:620px;justify-self:center}
+.sf404__art svg{display:block;width:100%;height:auto;overflow:visible}
+.sf404__z{font:800 28px/1 var(--f-display);fill:var(--ink-2);opacity:0;animation:sf404Z 4.2s ease-out infinite}
+.sf404__z:nth-of-type(2){animation-delay:1.4s;font-size:22px}
+.sf404__z:nth-of-type(3){animation-delay:2.8s;font-size:17px}
+.sf404__breath{transform-box:fill-box;transform-origin:50% 100%;animation:sf404Breath 4.2s ease-in-out infinite}
+.sf404__sun{transform-box:fill-box;transform-origin:50% 50%;animation:sf404Spin 40s linear infinite}
+.sf404__star{animation:sf404Twinkle 2.6s ease-in-out infinite}
+.sf404__star:nth-of-type(2){animation-delay:.9s}.sf404__star:nth-of-type(3){animation-delay:1.7s}
+@keyframes sf404Z{0%{opacity:0;transform:translate(0,0)}15%{opacity:.85}100%{opacity:0;transform:translate(34px,-70px)}}
+@keyframes sf404Breath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.035)}}
+@keyframes sf404Spin{to{transform:rotate(360deg)}}
+@keyframes sf404Twinkle{0%,100%{opacity:1}50%{opacity:.25}}
+@media (max-width:960px){.sf404__grid{grid-template-columns:1fr}.sf404__art{order:-1;max-width:520px}}
+@media (max-width:560px){.sf404__cta .btn{flex:1 1 100%}.sf404 .search button{padding:0 12px}}
+@media (prefers-reduced-motion:reduce){.sf404 *{animation:none!important}.sf404__z{opacity:.7}}
+</style>
+<section class="sf404" aria-labelledby="sf404-t">
+  <div class="wrap sf404__grid">
+    <div class="sf404__text">
+      <p class="eyebrow">Помилка 404</p>
+      <h1 id="sf404-t">Сторінка заснула&nbsp;— <em>матрац надто зручний</em></h1>
+      <p class="lead">Будити не будемо: схоже, сторінку перемістили або видалили під час оновлення сайту. Знайдіть потрібне через пошук або загляньте в каталог.</p>
+      <form class="search" action="poshuk/" role="search"><svg class="" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><label class="sr" for="q-404">Пошук</label><input id="q-404" name="q" type="search" placeholder="Ліжко, диван, матрац…"><button type="submit">Знайти</button></form>
+      <div class="sf404__cta"><a class="btn btn--lg" href="./">На головну <svg class="" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a><a class="btn btn--lg btn--ghost" href="katalog/">Каталог</a></div>
+      <p class="sf404__label">Популярне зараз:</p>
+      <nav class="sf404__chips" aria-label="Популярні категорії">
+        <a class="chip" href="krovati/">Ліжка <span class="chip__p">від 1 099 ₴</span></a>
+        <a class="chip" href="divani/">Дивани <span class="chip__p">від 4 971 ₴</span></a>
+        <a class="chip" href="matrasy/">Матраци <span class="chip__p">від 768 ₴</span></a>
+        <a class="chip" href="kukhni/">Кухні <span class="chip__p">від 4 306 ₴</span></a>
+        <a class="chip" href="shkafy-kupe/">Шафи-купе <span class="chip__p">від 8 959 ₴</span></a>
+        <a class="chip" href="akcii/">Акції</a>
+      </nav>
+      <div class="sf404__call"><span class="sf404__call-ic"><svg class="" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></span><span>Допоможемо обрати<a href="tel:0800330419">0800 33 04 19</a>Безкоштовно по Україні</span></div>
+    </div>
+    <div class="sf404__art" aria-hidden="true">
+      <svg viewBox="0 0 640 430" focusable="false">
+        <defs>
+          <linearGradient id="sf404Head" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE8DA"/><stop offset="1" stop-color="#E2D9C6"/></linearGradient>
+          <linearGradient id="sf404Blanket" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9F6EE"/><stop offset="1" stop-color="#CFEBDA"/></linearGradient>
+          <pattern id="sf404Stripe" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="9" height="28" fill="#00A046" opacity=".12"/></pattern>
+        </defs>
+        <!-- night sky -->
+        <circle cx="560" cy="62" r="26" fill="#FFD84D"/><circle cx="574" cy="52" r="24" fill="#FAF8F3"/>
+        <g fill="#FFB400"><path class="sf404__star" d="M486 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><path class="sf404__star" d="M610 120l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4Z"/><path class="sf404__star" d="M76 70l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2Z"/></g>
+        <ellipse cx="320" cy="412" rx="290" ry="12" fill="#221F1F" opacity=".08"/>
+        <!-- headboard -->
+        <rect x="64" y="96" width="512" height="214" rx="34" fill="url(#sf404Head)" stroke="#D9D1C1" stroke-width="2"/>
+        <g fill="none" stroke="#D9D1C1" stroke-width="2"><path d="M192 106V300M320 106V300M448 106V300"/></g>
+        <g fill="#CFC5B1"><circle cx="128" cy="146" r="4"/><circle cx="256" cy="146" r="4"/><circle cx="384" cy="146" r="4"/><circle cx="512" cy="146" r="4"/><circle cx="128" cy="206" r="4"/><circle cx="256" cy="206" r="4"/><circle cx="384" cy="206" r="4"/><circle cx="512" cy="206" r="4"/></g>
+        <!-- pillows -->
+        <rect x="80" y="214" width="150" height="62" rx="26" fill="#fff" stroke="#E5DFD3" stroke-width="2"/>
+        <rect x="410" y="214" width="150" height="62" rx="26" fill="#fff" stroke="#E5DFD3" stroke-width="2"/>
+        <rect x="244" y="226" width="152" height="60" rx="26" fill="#FFF6D6" stroke="#F3E2A6" stroke-width="2"/>
+        <!-- 4 · sun · 4 tucked in -->
+        <g font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="226" fill="#221F1F" text-anchor="middle"><text x="148" y="326">4</text><text x="492" y="326">4</text></g>
+        <g transform="translate(320 196)">
+          <g class="sf404__sun"><path transform="translate(-78 -78) scale(1.56)" fill="#FFB400" d="M93.5 50.0Q100.1 58.8 90.9 64.9Q94.1 75.4 83.3 78.0Q82.7 89.0 71.8 87.7Q67.4 97.8 57.6 92.8Q50.0 100.9 42.4 92.8Q32.6 97.8 28.3 87.7Q17.3 89.0 16.7 78.0Q5.9 75.4 9.1 64.9Q-0.1 58.8 6.5 50.0Q-0.1 41.2 9.1 35.1Q5.9 24.6 16.7 22.0Q17.3 11.0 28.2 12.3Q32.6 2.2 42.4 7.2Q50.0 -0.9 57.6 7.2Q67.4 2.2 71.7 12.3Q82.7 11.0 83.3 22.0Q94.1 24.6 90.9 35.1Q100.1 41.2 93.5 50.0Z"/></g>
+          <circle r="56" fill="#FFD84D"/>
+          <path d="M-30 -6c6 7 16 7 22 0M8 -6c6 7 16 7 22 0" fill="none" stroke="#221F1F" stroke-width="4.5" stroke-linecap="round"/>
+          <ellipse cx="-30" cy="14" rx="9" ry="5" fill="#FF9A3D" opacity=".45"/><ellipse cx="30" cy="14" rx="9" ry="5" fill="#FF9A3D" opacity=".45"/>
+          <path d="M-7 22c4 4 10 4 14 0" fill="none" stroke="#221F1F" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M-50 -34 C-34 -84 34 -92 64 -58 L76 -40 C52 -48 -10 -56 -50 -34Z" fill="#00843A"/>
+          <path d="M64 -58 C80 -52 94 -36 96 -16" fill="none" stroke="#00843A" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="98" cy="-10" r="10" fill="#fff" stroke="#CFEBDA" stroke-width="2"/>
+          <path d="M-52 -34 C-12 -54 46 -50 78 -38" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+        </g>
+        <g><text class="sf404__z" x="398" y="120">z</text><text class="sf404__z" x="398" y="120">z</text><text class="sf404__z" x="398" y="120">z</text></g>
+        <!-- mattress + blanket -->
+        <rect x="40" y="318" width="560" height="44" rx="14" fill="#fff" stroke="#E5DFD3" stroke-width="2"/>
+        <path d="M58 340H582" stroke="#E5DFD3" stroke-width="2" stroke-dasharray="6 7"/>
+        <g class="sf404__breath">
+          <path d="M 40 314 C 110 298 180 306 250 304 C 320 302 380 296 450 304 C 520 310 570 302 600 314 V 368 a 14 14 0 0 1 -14 14 H 54 a 14 14 0 0 1 -14 -14 Z" fill="url(#sf404Blanket)"/>
+          <path d="M 40 314 C 110 298 180 306 250 304 C 320 302 380 296 450 304 C 520 310 570 302 600 314 V 368 a 14 14 0 0 1 -14 14 H 54 a 14 14 0 0 1 -14 -14 Z" fill="url(#sf404Stripe)"/>
+          <path d="M 40 314 C 110 298 180 306 250 304 C 320 302 380 296 450 304 C 520 310 570 302 600 314 V 332 C 560 322 520 328 450 322 C 380 316 320 322 250 322 C 180 324 110 316 40 332 Z" fill="#fff" opacity=".85"/>
+          <path d="M 40 332 C 110 316 180 324 250 322 C 320 322 380 316 450 322 C 520 328 560 322 600 332" fill="none" stroke="#00A046" stroke-opacity=".35" stroke-width="2"/>
+        </g>
+        <!-- frame -->
+        <rect x="30" y="376" width="580" height="22" rx="8" fill="#3B3735"/>
+        <rect x="52" y="396" width="16" height="16" rx="3" fill="#221F1F"/><rect x="572" y="396" width="16" height="16" rx="3" fill="#221F1F"/>
+        <!-- tag -->
+        <g transform="translate(482 352) rotate(6)"><path d="M0 0h70l10 13-10 13H0Z" fill="#fff" stroke="#D9D1C1" stroke-width="1.5"/><circle cx="68" cy="13" r="3" fill="#D9D1C1"/><text x="8" y="18" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="12" fill="#00843A">не будити</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
 </main>
 <footer class="ftr">
   <div class="wrap">
